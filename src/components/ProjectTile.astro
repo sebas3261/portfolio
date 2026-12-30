@@ -1,0 +1,48 @@
+---
+import ProjectVisual from "./ProjectVisual.astro";
+
+interface Project {
+  slug: string;
+  name: string;
+  kind: string;
+  tagline: string;
+  url: string;
+  urlLabel: string;
+  facts?: string[];
+}
+interface Props {
+  project: Project;
+  lang: string;
+  openCta: string;
+  eager?: boolean;
+  headingTag?: "h2" | "h3";
+}
+// Every tile has the same anatomy: text in the first third, picture in the other two.
+const { project, lang, openCta, eager = false, headingTag: Heading = "h2" } = Astro.props;
+const caseHref = `/${lang}/projects/${project.slug}/`;
+---
+
+<article class:list={["tile", `tile-${project.slug}`]}>
+  <div class="tile-copy">
+    <div>
+      <p class="t-small tile-kind">{project.kind}</p>
+      <Heading class="tile-name">
+        <a href={caseHref} class="tile-link" style={`view-transition-name: name-${project.slug}`}>{project.name}</a>
+      </Heading>
+      <p class="t-body tile-tagline">{project.tagline}</p>
+    </div>
+    <div class="tile-foot">
+      {project.facts && (
+        <ul class="tile-facts t-small">
+          {project.facts.map((fact) => <li>{fact}</li>)}
+        </ul>
+      )}
+      <p class="tile-actions t-small">
+        <a href={project.url} class="text-link" target="_blank" rel="noopener noreferrer" aria-label={`${openCta} ${project.urlLabel}`}>{project.urlLabel}</a>
+      </p>
+    </div>
+  </div>
+  <div class="tile-visual" data-settle>
+    <ProjectVisual slug={project.slug} lang={lang} eager={eager} />
+  </div>
+</article>

@@ -1,0 +1,318 @@
+{
+  "title": "Nariyu | Sebastian Sanchez",
+  "description": "Caso de estudio de Nariyu: una tienda en línea de skincare coreano en Colombia, con backend propio, pagos con Wompi, envíos con Envia, panel de operación y un conector para Claude.",
+  "ogTitle": "Nariyu | Sebastian Sanchez",
+  "ogDescription": "Una tienda en línea completa: tienda en Astro, backend en Fastify y PostgreSQL, panel en Expo e infraestructura propia.",
+  "ogImageAlt": "Nariyu — Caso de estudio",
+  "back": "Proyectos",
+  "name": "Nariyu",
+  "headline": "Una tienda de skincare coreano en Colombia, construida completa: lo que ve el cliente y todo lo que la hace funcionar.",
+  "summary": "Nariyu vende skincare coreano con envíos a toda Colombia. No usa una plataforma de tiendas: la tienda, el backend, el panel del equipo y la infraestructura son software propio. Eso permite que el catálogo, los precios, el inventario, los pedidos y las finanzas vivan en un solo sistema, con las reglas del negocio escritas una sola vez.",
+  "meta": [
+    {
+      "label": "Mi parte",
+      "value": "Diseño del sistema, backend, tienda, panel e infraestructura"
+    },
+    {
+      "label": "Estado",
+      "value": "En producción"
+    },
+    {
+      "label": "Año",
+      "value": "2026"
+    }
+  ],
+  "links": [
+    {
+      "label": "Visitar nariyu.com",
+      "url": "https://nariyu.com/"
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "Fastify",
+    "Prisma",
+    "PostgreSQL",
+    "Astro",
+    "Tailwind CSS",
+    "Expo",
+    "React Native",
+    "Cloudflare Workers",
+    "Docker Compose",
+    "Prometheus",
+    "Grafana"
+  ],
+  "overviewLabel": "Resumen",
+  "stackLabel": "Con qué está hecho",
+  "gallery": [
+    {
+      "src": "/images/projects/nariyu-desktop-product.webp",
+      "width": 2000,
+      "height": 1250,
+      "alt": "Página de producto de Nariyu en escritorio, con galería, precio y botón de compra",
+      "caption": "La página de producto, con su galería y la promesa de despacho."
+    },
+    {
+      "src": "/images/projects/nariyu-desktop-catalog.webp",
+      "width": 2000,
+      "height": 1250,
+      "alt": "Catálogo de skincare de Nariyu con las categorías de producto",
+      "caption": "El catálogo, organizado por los pasos de una rutina."
+    },
+    {
+      "src": "/images/projects/nariyu-desktop-rutinas.webp",
+      "width": 2000,
+      "height": 1250,
+      "alt": "Página de rutinas de Nariyu",
+      "caption": "Rutinas por tipo de piel y por momento del día."
+    },
+    {
+      "src": "/images/projects/nariyu-desktop-buscar.webp",
+      "width": 2000,
+      "height": 1250,
+      "alt": "Resultados de búsqueda para «serum» en Nariyu",
+      "caption": "La búsqueda responde con productos, marcas y categorías."
+    },
+    {
+      "src": "/images/projects/nariyu-desktop-combos.webp",
+      "width": 2000,
+      "height": 1250,
+      "alt": "Página de combos de Nariyu",
+      "caption": "Combos armados y combos que el cliente personaliza."
+    },
+    {
+      "src": "/images/projects/nariyu-desktop-seguimiento.webp",
+      "width": 2000,
+      "height": 1250,
+      "alt": "Página de seguimiento de pedidos de Nariyu",
+      "caption": "Seguimiento del pedido sin iniciar sesión."
+    }
+  ],
+  "problem": {
+    "title": "Qué había que resolver",
+    "body": "Una tienda en línea es mucho más que un catálogo con un botón de pagar. Detrás hay inventario que se agota, productos que se traen bajo pedido, proveedores, precios que deben cubrir impuestos y transporte, devoluciones, soporte y contabilidad. La meta era que todo eso funcionara junto desde el primer pedido.",
+    "points": [
+      "Que el cliente pueda comprar sin crear una cuenta y sepa siempre en qué va su pedido.",
+      "Que el equipo opere la tienda entera desde un solo panel, también desde el teléfono.",
+      "Que un cambio hecho por error se pueda rastrear: quién lo hizo, cuándo y sobre qué."
+    ]
+  },
+  "role": {
+    "title": "Mi parte",
+    "body": "Diseñé el sistema y escribí la mayor parte: el modelo de datos, el backend, la tienda, el panel, la infraestructura donde corre y el proceso de despliegue.",
+    "items": [
+      "Modelo de datos",
+      "API y reglas de negocio",
+      "Tienda",
+      "Panel de operación",
+      "Infraestructura",
+      "Despliegue y monitoreo"
+    ]
+  },
+  "sections": [
+    {
+      "title": "La tienda",
+      "body": "Está hecha en Astro y corre en Cloudflare Workers. Las páginas llegan ya armadas desde el servidor y se guardan en caché cerca del cliente, así que cargan rápido incluso con una conexión lenta.",
+      "points": [
+        "Catálogo con filtros, búsqueda, marcas, combos y rutinas paso a paso.",
+        "Compra como invitado, con pagos procesados por Wompi.",
+        "El envío se cotiza con Envia según la dirección exacta del cliente.",
+        "Cuenta, favoritos, seguimiento del pedido y devoluciones.",
+        "Soporte con chat en vivo, formulario de contacto y PQRS sin necesidad de cuenta."
+      ]
+    },
+    {
+      "title": "El backend",
+      "body": "Es una API en TypeScript con Fastify, Prisma y PostgreSQL, dividida en 41 módulos: catálogo, carrito, checkout, pagos, envíos, inventario, proveedores, precios, finanzas, devoluciones y soporte, entre otros. Las tareas lentas, como correos y sincronizaciones, corren en procesos separados para no frenar las respuestas.",
+      "points": [
+        "Cada cambio importante lleva un identificador de operación, así un reintento no lo aplica dos veces.",
+        "Los registros tienen número de revisión: si dos personas editan lo mismo, la segunda se entera en vez de pisar a la primera.",
+        "Una calculadora de precios muestra a dónde va cada peso: costo, transporte, impuestos y margen.",
+        "Auditoría de quién cambió qué en el panel.",
+        "Métricas de la API y de los procesos de fondo en Prometheus y Grafana."
+      ]
+    },
+    {
+      "title": "El panel",
+      "body": "El equipo opera la tienda desde una aplicación hecha con Expo y React Native. El mismo código funciona en el navegador y en el teléfono. Para entrar y para confirmar acciones delicadas usa llaves de acceso (passkeys); en el teléfono, Face ID.",
+      "points": [
+        "Pedidos, inventario, compras a proveedores y devoluciones.",
+        "Catálogo con fotos, combos, promociones y códigos de descuento.",
+        "Finanzas, precios y reglas de IVA.",
+        "Soporte: casos y chat con clientes, con notificaciones al equipo.",
+        "Permisos por módulo e invitaciones para sumar personas al equipo."
+      ]
+    },
+    {
+      "title": "Un conector para Claude",
+      "body": "El backend incluye un servidor MCP que permite consultar la tienda desde Claude: pedidos, existencias, ventas y rentabilidad. Cada persona se conecta con su propia cuenta mediante OAuth y Claude solo puede leer lo que el rol de esa persona puede leer.",
+      "points": [
+        "Lectura por defecto. Los cambios solo se permiten mientras la persona abre una ventana corta: 30 minutos, una hora o hasta medianoche.",
+        "Ningún cambio hecho desde Claude gasta dinero ni mueve la contabilidad.",
+        "Hay un tope de cambios por hora, y cada consulta queda registrada con la persona que la hizo.",
+        "Los correos, teléfonos y direcciones de clientes llegan enmascarados."
+      ]
+    },
+    {
+      "title": "La infraestructura",
+      "body": "El backend corre en un servidor propio con Docker Compose. No tiene puertos abiertos a internet: el tráfico entra por un túnel de Cloudflare. El servidor se puede reconstruir desde cero con el repositorio y dos comandos.",
+      "points": [
+        "Los secretos viven en Infisical, detrás de Cloudflare Access, y el despliegue los lee de ahí.",
+        "Copia diaria y cifrada de la base de datos en Cloudflare R2.",
+        "Un entorno de pruebas que es copia del de producción, con sus propias direcciones.",
+        "La aplicación y la infraestructura se despliegan por separado, para que actualizar la tienda nunca tumbe el túnel ni el gestor de secretos."
+      ]
+    },
+    {
+      "title": "Lo difícil",
+      "body": "Los problemas más interesantes aparecieron cuando el sistema se encontró con datos reales y con el uso de todos los días.",
+      "points": [
+        "Direcciones: la transportadora escribe «Bogotá DC» donde la tienda escribe «Bogotá D.C.», y registra algunos municipios solo por sus veredas. Hubo que comparar nombres sin puntos ni tildes y, cuando eso falla, resolver por código postal.",
+        "Sesiones: dos pestañas renovando la sesión al mismo tiempo podían cerrar la sesión del cliente. La renovación ahora tolera esa carrera.",
+        "Caché: un archivo del panel que faltaba se respondía con la página de inicio y quedaba guardado durante un año. Ahora es un 404 que nadie guarda.",
+        "Productos bajo pedido: la tienda solo los ofrece si un proveedor confirmó disponibilidad hace poco, y dice con claridad cuánto tardan."
+      ]
+    }
+  ],
+  "highlights": [],
+  "next": {
+    "title": "Lo que sigue",
+    "body": "Abrir los programas del club de clientes, que ya están construidos y se encienden uno por uno desde el panel, y sumar productos a Google Shopping a medida que los proveedores confirman disponibilidad."
+  },
+  "numbers": {
+    "title": "En números",
+    "note": "Contados en el repositorio.",
+    "items": [
+      {
+        "value": 41,
+        "label": "módulos en el backend"
+      },
+      {
+        "value": 562,
+        "label": "modelos en la base de datos"
+      },
+      {
+        "value": 70,
+        "label": "páginas en la tienda"
+      },
+      {
+        "value": 133,
+        "label": "archivos de pruebas"
+      },
+      {
+        "value": 150,
+        "label": "documentos técnicos"
+      }
+    ]
+  },
+  "system": {
+    "title": "Cómo está armado",
+    "body": "Tres aplicaciones hablan con una sola API. Nada del servidor queda expuesto a internet: todo entra por Cloudflare.",
+    "layers": [
+      {
+        "label": "Quién lo usa",
+        "items": [
+          {
+            "name": "Tienda",
+            "note": "Astro en Cloudflare Workers"
+          },
+          {
+            "name": "Panel del equipo",
+            "note": "Expo: navegador y teléfono"
+          },
+          {
+            "name": "Claude",
+            "note": "Conector MCP con OAuth"
+          }
+        ]
+      },
+      {
+        "label": "La entrada",
+        "items": [
+          {
+            "name": "Cloudflare",
+            "note": "Caché, túnel y acceso"
+          }
+        ]
+      },
+      {
+        "label": "Servidor propio",
+        "items": [
+          {
+            "name": "API",
+            "note": "Fastify y Prisma, 41 módulos"
+          },
+          {
+            "name": "Procesos de fondo",
+            "note": "Correos y sincronizaciones"
+          },
+          {
+            "name": "PostgreSQL",
+            "note": "Una sola base de datos"
+          }
+        ]
+      },
+      {
+        "label": "Servicios externos",
+        "items": [
+          {
+            "name": "Wompi",
+            "note": "Pagos"
+          },
+          {
+            "name": "Envia",
+            "note": "Cotización y guías"
+          },
+          {
+            "name": "Cloudflare R2",
+            "note": "Copias cifradas"
+          },
+          {
+            "name": "Infisical",
+            "note": "Secretos"
+          },
+          {
+            "name": "Prometheus y Grafana",
+            "note": "Métricas"
+          }
+        ]
+      }
+    ]
+  },
+  "screens": {
+    "title": "La tienda en el teléfono",
+    "body": "Las mismas páginas en la pantalla donde más se usa una tienda: catálogo, producto, rutinas, búsqueda y seguimiento.",
+    "items": [
+      {
+        "src": "/images/projects/nariyu-mobile-home.webp",
+        "alt": "Inicio de Nariyu en un teléfono",
+        "caption": "Inicio"
+      },
+      {
+        "src": "/images/projects/nariyu-mobile-skincare.webp",
+        "alt": "Catálogo de skincare de Nariyu en un teléfono",
+        "caption": "Catálogo"
+      },
+      {
+        "src": "/images/projects/nariyu-mobile-product.webp",
+        "alt": "Página de producto de Nariyu en un teléfono",
+        "caption": "Producto"
+      },
+      {
+        "src": "/images/projects/nariyu-mobile-rutinas.webp",
+        "alt": "Rutinas de Nariyu en un teléfono",
+        "caption": "Rutinas"
+      },
+      {
+        "src": "/images/projects/nariyu-mobile-buscar.webp",
+        "alt": "Búsqueda de «serum» en Nariyu en un teléfono",
+        "caption": "Búsqueda"
+      },
+      {
+        "src": "/images/projects/nariyu-mobile-seguimiento.webp",
+        "alt": "Seguimiento de pedidos de Nariyu en un teléfono",
+        "caption": "Seguimiento"
+      }
+    ]
+  }
+}

@@ -6,7 +6,7 @@ import footerEs from "../messages/es/footer.json";
 import Footer from "../components/Footer.astro";
 import PostHog from "../components/PostHog.astro";
 
-const { lang, messages, noindex = false, showFooter = true } = Astro.props;
+const { lang, messages, noindex = false, showFooter = true, reveal = true } = Astro.props;
 const navMessages = lang === "es" ? navbarEs : navbarEn;
 const footerMessages = lang === "es" ? footerEs : footerEn;
 
@@ -83,8 +83,8 @@ const personSchema = {
     </>}
 
     <!-- Favicons -->
-    <link rel="icon" href="/favicon-light.svg" type="image/svg+xml" media="(prefers-color-scheme: light)" />
-    <link rel="icon" href="/favicon-dark.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
@@ -107,6 +107,18 @@ const personSchema = {
         }
       })();
     </script>
+
+    {!reveal && <script is:inline>
+      // Entrances start hidden only when motion will run. If its script never arrives, show everything.
+      (function () {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        var root = document.documentElement;
+        root.classList.add("js-motion");
+        setTimeout(function () {
+          if (!window.__motionReady) root.classList.remove("js-motion");
+        }, 4000);
+      })();
+    </script>}
 
     {!noindex && <>
     <!-- Open Graph -->
@@ -138,7 +150,10 @@ const personSchema = {
   <body>
     <slot />
     {showFooter && <Footer lang={lang} navLinks={navMessages.links} messages={footerMessages} />}
-    <script is:inline>
+    {!reveal && <script>
+      import "../scripts/motion";
+    </script>}
+    {reveal && <script is:inline>
       (function () {
         var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         var sections = Array.prototype.slice.call(document.querySelectorAll("main > section"));
@@ -190,6 +205,6 @@ const personSchema = {
           observer.observe(target);
         });
       })();
-    </script>
+    </script>}
   </body>
 </html>

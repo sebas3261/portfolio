@@ -1,22 +1,84 @@
 ---
-const { slug, name, lang = "en", compact = false } = Astro.props;
-const appAlt = lang === "es" ? "Capturas de la app iOS de CourtRank" : "CourtRank iOS app screenshots";
+// The picture of each project. Screenshots are real captures of the live sites.
+interface Props {
+  slug: string;
+  lang?: string;
+  eager?: boolean;
+  /** Scroll-linked entrance. Off where the picture is already on screen at load. */
+  settle?: boolean;
+}
+const { slug, lang = "en", eager = false, settle = true } = Astro.props;
+const es = lang === "es";
+const loading = eager ? "eager" : "lazy";
+const name = `view-transition-name: shot-${slug}`;
+
+const pairs: Record<string, { desktop: string; phone: string; desktopAlt: string; phoneAlt: string; frame: string }> = {
+  nariyu: {
+    desktop: "/images/projects/nariyu-desktop-home.webp",
+    phone: "/images/projects/nariyu-mobile-product.webp",
+    desktopAlt: es ? "Página de inicio de la tienda Nariyu en escritorio" : "Nariyu store home page on desktop",
+    phoneAlt: es ? "Página de producto de Nariyu en un teléfono" : "Nariyu product page on a phone",
+    frame: "#2a201c",
+  },
+  sweetmatch: {
+    desktop: "/images/projects/sweetmatch-desktop-home.webp",
+    phone: "/images/projects/sweetmatch-mobile-product.webp",
+    desktopAlt: es ? "Página de inicio de la tienda Sweet Match en escritorio" : "Sweet Match store home page on desktop",
+    phoneAlt: es ? "Página de producto de Sweet Match en un teléfono" : "Sweet Match product page on a phone",
+    frame: "#2b1512",
+  },
+  "playzone-vip": {
+    desktop: "/images/projects/playzone-desktop-home.webp",
+    phone: "/images/projects/playzone-mobile-home.webp",
+    desktopAlt: es ? "Página principal de PlayZone VIP en escritorio" : "PlayZone VIP home page on desktop",
+    phoneAlt: es ? "Página principal de PlayZone VIP en un teléfono" : "PlayZone VIP home page on a phone",
+    frame: "#16181a",
+  },
+};
+const pair = pairs[slug];
+const terminalLabel = es
+  ? "Agregar Lombok a un proyecto: con Maven se edita el pom.xml a mano; con MVNEX es un solo comando"
+  : "Adding Lombok to a project: with Maven you edit pom.xml by hand; with MVNEX it is one command";
 ---
 
-{slug === "courtrank" ? (
-  <div class:list={["relative flex items-center justify-center gap-4 overflow-hidden rounded-2xl border border-lime-400/15 bg-[radial-gradient(ellipse_at_top,rgba(163,230,53,0.18),transparent_65%)] bg-zinc-950 px-6 sm:gap-6", compact ? "aspect-[16/10] py-4" : "min-h-80 py-10"]} aria-label={appAlt}>
-    <img src="/images/projects/courtrank-app-home.webp" alt={lang === "es" ? "CourtRank: inicio y reservas" : "CourtRank: home and bookings"} width="314" height="680" class:list={["-rotate-3 rounded-2xl border-4 border-zinc-800 shadow-2xl", compact ? "h-[85%] w-auto" : "w-[42%] max-w-44"]} loading="lazy" />
-    <img src="/images/projects/courtrank-app-bookings.webp" alt={lang === "es" ? "CourtRank: lista de reservas" : "CourtRank: booking list"} width="314" height="680" class:list={["rotate-3 rounded-2xl border-4 border-zinc-800 shadow-2xl", compact ? "mt-5 h-[85%] w-auto" : "mt-12 w-[42%] max-w-44"]} loading="lazy" />
-  </div>
-) : slug === "playzone-vip" ? (
-  <div class="flex aspect-[16/10] flex-col overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-950 dark:border-zinc-800">
-    <div class="flex h-9 items-center gap-2 px-4 text-[10px] text-zinc-400" aria-hidden="true"><span class="size-1.5 rounded-full bg-zinc-600"></span><span class="size-1.5 rounded-full bg-zinc-600"></span><span class="size-1.5 rounded-full bg-zinc-600"></span><span class="ml-2">playzonevip.com</span></div>
-    <img src="/images/projects/playzone-vip.webp" alt={lang === "es" ? "Página principal de PlayZone VIP" : "PlayZone VIP homepage"} width="1280" height="720" class="min-h-0 w-full flex-1 object-cover" loading="lazy" />
+{pair ? (
+  <div class="shot-pair lift" style={`${name}; --frame:${pair.frame}`}>
+    <img class="shot shot-desktop" src={pair.desktop} width="2000" height="1250" alt={pair.desktopAlt} loading={loading} decoding="async" />
+    <img class="shot shot-phone" data-settle-late={settle ? "" : undefined} src={pair.phone} width="780" height="1688" alt={pair.phoneAlt} loading={loading} decoding="async" />
   </div>
 ) : (
-  <div class="flex aspect-[16/10] flex-col justify-between overflow-hidden rounded-2xl border border-indigo-400/20 bg-[radial-gradient(ellipse_at_top_right,rgba(99,102,241,0.18),transparent_70%)] bg-zinc-950 p-6 sm:p-8">
-    <div class="flex items-center gap-3"><img src="/images/projects/mvnex-logo.svg" alt="" width="44" height="44" class="size-11" /><span class="text-xl font-semibold tracking-tight text-white">{name}</span><span class="ml-auto text-[10px] uppercase tracking-widest text-zinc-500">CLI / C++</span></div>
-    <pre class="mt-6 text-sm leading-8 text-zinc-200 sm:text-base"><code><span class="text-indigo-300">$</span> mvnex init my-app{"\n"}<span class="text-indigo-300">$</span> mvnex add lombok{"\n"}<span class="text-indigo-300">$</span> mvn package</code></pre>
-    <p class="mt-6 text-xs text-zinc-500">Maven · Developer experience</p>
+  <div class="terminal lift" style={name} role="img" aria-label={terminalLabel} data-terminal>
+    <div class="terminal-pane terminal-before" aria-hidden="true">
+      <p class="terminal-caption">{es ? "Con Maven, en el pom.xml" : "With Maven, in pom.xml"}</p>
+      <pre><code>{`<dependency>
+  <groupId>org.projectlombok</groupId>
+  <artifactId>lombok</artifactId>
+  <version>1.18.48</version>
+</dependency>`}</code></pre>
+    </div>
+    <div class="terminal-pane" aria-hidden="true">
+      <p class="terminal-caption">{es ? "Con MVNEX" : "With MVNEX"}</p>
+      <pre><code><span class="terminal-line" style="--line:0"><span class="terminal-prompt">$</span> mvnex init my-app</span><span class="terminal-line" style="--line:1"><span class="terminal-prompt">$</span> mvnex add lombok</span><span class="terminal-line" style="--line:2"><span class="terminal-prompt">$</span> mvnex add org.postgresql:postgresql</span></code></pre>
+    </div>
   </div>
 )}
+
+<script>
+  // Type the commands the first time the terminal is seen.
+  const terminals = document.querySelectorAll<HTMLElement>("[data-terminal]");
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (terminals.length && !calm && "IntersectionObserver" in window) {
+    terminals.forEach((terminal) => terminal.classList.add("will-type"));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add("is-typing");
+          observer.unobserve(entry.target);
+        }
+      },
+      { threshold: 0.6 },
+    );
+    terminals.forEach((terminal) => observer.observe(terminal));
+  }
+</script>

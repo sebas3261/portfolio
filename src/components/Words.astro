@@ -1,0 +1,13 @@
+---
+// Splits a sentence into words so each one can rise on its own. Screen readers get the plain sentence.
+interface Props {
+  text: string;
+  start?: number;
+}
+const { text, start = 0 } = Astro.props;
+const words = text.split(" ");
+---
+
+<span class="sr-only">{text}</span><span aria-hidden="true">{words.map((word, index) => (
+  <Fragment><span class="word"><span style={`--i:${start + index}`}>{word}</span></span>{index < words.length - 1 ? " " : ""}</Fragment>
+))}</span>

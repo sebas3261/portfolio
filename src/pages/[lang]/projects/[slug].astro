@@ -2,229 +2,308 @@
 import "../../../styles/global.css";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import NavBar from "../../../components/NavBar.astro";
+import ProjectVisual from "../../../components/ProjectVisual.astro";
 
-import courtrankEn from "../../../messages/en/project-details/courtrank.json";
-import courtrankEs from "../../../messages/es/project-details/courtrank.json";
+import nariyuEn from "../../../messages/en/project-details/nariyu.json";
+import nariyuEs from "../../../messages/es/project-details/nariyu.json";
+import sweetmatchEn from "../../../messages/en/project-details/sweetmatch.json";
+import sweetmatchEs from "../../../messages/es/project-details/sweetmatch.json";
 import playzoneVipEn from "../../../messages/en/project-details/playzone-vip.json";
 import playzoneVipEs from "../../../messages/es/project-details/playzone-vip.json";
 import mvnexEn from "../../../messages/en/project-details/mvnex.json";
 import mvnexEs from "../../../messages/es/project-details/mvnex.json";
+import projectsEn from "../../../messages/en/projects.json";
+import projectsEs from "../../../messages/es/projects.json";
+
+interface GalleryImage {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  caption: string;
+}
 
 const projectMessages = {
-  en: {
-    courtrank: courtrankEn,
-    "playzone-vip": playzoneVipEn,
-    mvnex: mvnexEn,
-  },
-  es: {
-    courtrank: courtrankEs,
-    "playzone-vip": playzoneVipEs,
-    mvnex: mvnexEs,
-  },
+  en: { nariyu: nariyuEn, sweetmatch: sweetmatchEn, "playzone-vip": playzoneVipEn, mvnex: mvnexEn },
+  es: { nariyu: nariyuEs, sweetmatch: sweetmatchEs, "playzone-vip": playzoneVipEs, mvnex: mvnexEs },
 };
+type Slug = keyof typeof projectMessages.en;
 
 export function getStaticPaths() {
   return ["en", "es"].flatMap((lang) =>
-    ["courtrank", "playzone-vip", "mvnex"].map((slug) => ({
-      params: { lang, slug },
-    })),
+    ["nariyu", "sweetmatch", "playzone-vip", "mvnex"].map((slug) => ({ params: { lang, slug } })),
   );
 }
 
 const lang = Astro.params.lang === "es" ? "es" : "en";
-const slug = Astro.params.slug ?? "courtrank";
-const messages = projectMessages[lang][slug as keyof typeof projectMessages.en] ?? projectMessages[lang].courtrank;
+const slug = (Astro.params.slug ?? "nariyu") as Slug;
+const messages = projectMessages[lang][slug] ?? projectMessages[lang].nariyu;
+const list = (lang === "es" ? projectsEs : projectsEn).items;
+const position = list.findIndex((item) => item.slug === slug);
+const nextProject = list[(position + 1) % list.length];
+const gallery: GalleryImage[] = "gallery" in messages ? messages.gallery : [];
+const stackLabel = "stackLabel" in messages ? messages.stackLabel : lang === "es" ? "Con qué está hecho" : "Built with";
+const nextLabel = lang === "es" ? "Siguiente proyecto" : "Next project";
+const chaptersLabel = lang === "es" ? "En detalle" : "In detail";
+const shots: Record<string, string> = {
+  nariyu: "/images/projects/nariyu-desktop-home.webp",
+  sweetmatch: "/images/projects/sweetmatch-desktop-home.webp",
+  "playzone-vip": "/images/projects/playzone-desktop-home.webp",
+  mvnex: "/images/projects/mvnex-desktop-home.webp",
+};
+const numbers = "numbers" in messages ? messages.numbers : null;
+const system = "system" in messages ? messages.system : null;
+const screens = "screens" in messages ? messages.screens : null;
+const chapters = [...messages.sections.map((section) => ({ ...section, points: "points" in section ? section.points : undefined })), { title: messages.next.title, body: messages.next.body, points: undefined }];
 ---
 
-<BaseLayout lang={lang} messages={messages}>
+<BaseLayout lang={lang} messages={messages} reveal={false}>
   <NavBar lang={lang} />
 
-  <main class="bg-white text-zinc-950 dark:bg-zinc-950 dark:text-white">
-    <section class="bg-zinc-50 px-6 pb-16 pt-28 dark:bg-zinc-900/40 sm:pb-20 sm:pt-40">
-      <div class="mx-auto max-w-7xl">
-        <a
-          href={`/${lang}/projects/`}
-          class="inline-flex items-center gap-2 text-sm font-semibold text-zinc-500 transition-colors hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white"
-        >
-          <span aria-hidden="true">←</span>
-          {messages.back}
-        </a>
+  <main class="bg-page text-ink">
+    {/* The project opens in its own color; the capture grows into place as the page starts to move. */}
+    <header class:list={["case-hero", `tile-${slug}`]}>
+      <div class="case-hero-top">
+        <a href={`/${lang}/projects/`} class="text-link t-small">{messages.back}</a>
+        <p class="t-small flex flex-wrap gap-x-6 gap-y-1">
+          {messages.links.map((link) => (
+            <a href={link.url} target="_blank" rel="noopener noreferrer" class="text-link">{link.label}</a>
+          ))}
+        </p>
+      </div>
+      <h1 class="case-name"><span style={`view-transition-name: name-${slug}`} class="inline-block">{messages.name}</span></h1>
+      <p class="case-headline fade-up" style="--delay:120ms">{messages.headline}</p>
+      <div class="case-visual" data-case-visual>
+        <ProjectVisual slug={slug} lang={lang} eager settle={false} />
+      </div>
+    </header>
 
-        <div class="mt-12 grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-end">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.28em] text-sky-500 dark:text-sky-400">
-              {messages.eyebrow}
-            </p>
-            <div class="mt-5 flex items-center gap-5">
-              {"icon" in messages && messages.icon && (
-                <img
-                  src={messages.icon}
-                  alt=""
-                  class="size-20 rounded-2xl border border-zinc-200 bg-white p-3 dark:border-zinc-800 dark:bg-zinc-950"
-                  loading="eager"
-                  decoding="async"
-                />
-              )}
-              <h1 class="text-4xl font-semibold tracking-tight sm:text-6xl lg:text-7xl">
-                {messages.name}
-              </h1>
+    <section class="wrap case-facts" aria-label={messages.overviewLabel}>
+      <div class="cols">
+        <dl class="case-meta t-small" data-reveal-group>
+          {messages.meta.map((item) => (
+            <div>
+              <dt>{item.label}</dt>
+              <dd>{item.value}</dd>
             </div>
-            <span class="mt-6 block h-1 w-24 bg-gradient-to-r from-sky-400 via-violet-400 to-emerald-400"></span>
-          </div>
-          <p class="max-w-3xl text-2xl leading-10 tracking-tight text-zinc-700 dark:text-zinc-300">
-            {messages.headline}
-          </p>
+          ))}
+        </dl>
+        <div class="cols-wide" data-reveal>
+          <p class="case-text">{messages.summary}</p>
+          <p class="t-small mt-8 text-ink-2">{stackLabel}</p>
+          <ul class="case-stack">
+            {messages.stack.map((item) => <li>{item}</li>)}
+          </ul>
         </div>
       </div>
     </section>
 
-    <section class="border-t border-zinc-200 px-6 py-12 dark:border-zinc-800">
-      <div class="mx-auto grid max-w-7xl gap-px bg-zinc-200 dark:bg-zinc-800 sm:grid-cols-3">
-        {messages.meta.map((item, index) => {
-          const accents = ["bg-sky-400", "bg-violet-400", "bg-emerald-400"];
-          return (
-            <div class="bg-white py-6 dark:bg-zinc-950">
-              <span class={`mb-4 block h-1 w-10 ${accents[index]}`}></span>
-              <p class="text-xs font-semibold uppercase tracking-[0.22em] text-zinc-400">{item.label}</p>
-              <p class="mt-2 text-lg font-semibold">{item.value}</p>
+    {numbers && (
+      <section class="wrap case-numbers" aria-labelledby="numbers-heading">
+        <h2 id="numbers-heading" class="sr-only">{numbers.title}</h2>
+        <dl data-reveal-group>
+          {numbers.items.map((item) => (
+            <div>
+              <dd data-count={item.value}>{item.value}</dd>
+              <dt>{item.label}</dt>
             </div>
-          );
-        })}
-      </div>
-    </section>
-
-    <section class="border-t border-zinc-200 bg-white px-6 py-16 dark:border-zinc-800 dark:bg-zinc-950 sm:py-24">
-      <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.7fr_1.3fr]">
-        <div>
-          <p class="border-l-2 border-sky-400 pl-4 text-xs font-semibold uppercase tracking-[0.28em] text-zinc-400">
-            {messages.overviewLabel ?? "Overview"}
-          </p>
-          <div class="mt-8 flex flex-wrap gap-3">
-            {messages.links.map((link) => (
-              <a
-                href={link.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 rounded-full bg-zinc-950 px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-zinc-700 dark:bg-white dark:text-zinc-950 dark:hover:bg-zinc-200"
-              >
-                {link.label}
-                <span aria-hidden="true">→</span>
-              </a>
-            ))}
-          </div>
-        </div>
-        <div>
-          <p class="max-w-3xl text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            {messages.summary}
-          </p>
-          <div class="mt-8 flex flex-wrap gap-2">
-            {messages.stack.map((tech) => (
-              <span class="rounded-full border border-zinc-200 bg-zinc-50 px-3 py-1 text-sm text-zinc-600 transition-colors hover:border-sky-300 hover:bg-sky-50 hover:text-sky-700 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-sky-900 dark:hover:bg-sky-950/30 dark:hover:text-sky-300">
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    {messages.problem && (
-      <section class="border-t border-zinc-200 bg-zinc-50 px-6 py-16 dark:border-zinc-800 dark:bg-zinc-900/40 sm:py-24">
-        <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.7fr_1.3fr]">
-          <h2 class="border-l-2 border-violet-400 pl-4 text-xs font-semibold uppercase tracking-[0.28em] text-zinc-400">
-            {messages.problem.title}
-          </h2>
-          <div>
-            <p class="max-w-3xl text-xl leading-9 text-zinc-700 dark:text-zinc-300">
-              {messages.problem.body}
-            </p>
-            <div class="mt-8 grid gap-4 sm:grid-cols-3">
-              {messages.problem.points.map((point, index) => {
-                const accents = ["border-sky-400", "border-violet-400", "border-emerald-400"];
-                return (
-                  <p class={`border-t pt-4 text-sm leading-6 text-zinc-500 dark:text-zinc-400 ${accents[index]}`}>
-                    {point}
-                  </p>
-                );
-              })}
-            </div>
-          </div>
-        </div>
+          ))}
+        </dl>
+        <p class="t-small">{numbers.note}</p>
       </section>
     )}
 
-    {messages.role && (
-      <section class="border-t border-zinc-200 bg-zinc-100 px-6 py-16 dark:border-zinc-800 dark:bg-zinc-900/40 sm:py-20">
-        <div class="mx-auto grid max-w-7xl gap-12 lg:grid-cols-[0.7fr_1.3fr]">
-          <h2 class="border-l-2 border-emerald-400 pl-4 text-xs font-semibold uppercase tracking-[0.28em] text-zinc-400">
-            {messages.role.title}
-          </h2>
-          <div>
-            <p class="max-w-3xl text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-              {messages.role.body}
-            </p>
-            <div class="mt-8 flex flex-wrap gap-2">
-              {messages.role.items.map((item) => (
-                <span class="rounded-full border border-zinc-300 bg-white px-3 py-1 text-sm font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
-                  {item}
-                </span>
-              ))}
-            </div>
+    <section class="part part-band band-ink">
+      <div class="wrap">
+        <div class="cols">
+          <h2 class="part-heading" data-reveal>{messages.problem.title}</h2>
+          <div class="cols-wide">
+            <p class="case-text" data-reveal>{messages.problem.body}</p>
+            <ul class="case-points" data-reveal-group>
+              {messages.problem.points.map((point) => <li>{point}</li>)}
+            </ul>
           </div>
         </div>
-      </section>
-    )}
-
-    <section class="border-t border-zinc-200 bg-zinc-100 px-6 py-16 dark:border-zinc-800 dark:bg-zinc-900/40 sm:py-20">
-      <div class="mx-auto grid max-w-7xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {messages.highlights.map((highlight, index) => {
-          const accents = ["bg-sky-400", "bg-violet-400", "bg-emerald-400", "bg-rose-400"];
-          return (
-            <div class="border-t border-zinc-300 pt-5 dark:border-zinc-800">
-              <span class={`mb-5 block h-1 w-10 ${accents[index]}`}></span>
-              <p class="text-base font-semibold leading-7">{highlight}</p>
-            </div>
-          );
-        })}
       </div>
     </section>
 
-    <section class="border-t border-zinc-200 bg-white px-6 py-16 dark:border-zinc-800 dark:bg-zinc-950 sm:py-24">
-      <div class="mx-auto max-w-7xl">
-        <div class="divide-y divide-zinc-200 border-y border-zinc-200 dark:divide-zinc-800 dark:border-zinc-800">
-          {messages.sections.map((section, index) => (
-            <article class="grid gap-6 py-10 lg:grid-cols-[7rem_1fr]">
-              <p class="text-4xl font-semibold leading-none tracking-tight text-zinc-200 dark:text-zinc-800 sm:text-5xl">
-                0{index + 1}
-              </p>
-              <div>
-                <h2 class="text-3xl font-semibold tracking-tight">{section.title}</h2>
-                <p class="mt-5 max-w-3xl leading-8 text-zinc-600 dark:text-zinc-400">{section.body}</p>
-                {section.points && (
-                  <ul class="mt-6 grid gap-3 sm:grid-cols-2">
-                    {section.points.map((point) => (
-                      <li class="border-l border-zinc-300 pl-4 text-sm leading-6 text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                )}
+    <section class="part wrap pt-20 sm:pt-28">
+      <div class="cols">
+        <h2 class="part-heading" data-reveal>{messages.role.title}</h2>
+        <div class="cols-wide">
+          <p class="case-text" data-reveal>{messages.role.body}</p>
+          <ul class="case-role" data-reveal-group>
+            {messages.role.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    {system && (
+      <section class="part wrap" aria-labelledby="system-heading">
+        <div class="cols">
+          <div data-reveal>
+            <h2 id="system-heading" class="part-heading">{system.title}</h2>
+            <p class="case-text mt-4 text-ink-2">{system.body}</p>
+          </div>
+          <div class="cols-wide system">
+            {system.layers.map((layer) => (
+              <div class="system-layer" data-reveal>
+                <p class="t-small">{layer.label}</p>
+                <ul>
+                  {layer.items.map((item) => (
+                    <li>
+                      <strong>{item.name}</strong>
+                      <span>{item.note}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </article>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    {screens && (
+      <section class:list={["case-screens", `tile-${slug}`]} aria-labelledby="screens-heading">
+        <div class="wrap cols">
+          <h2 id="screens-heading" class="part-heading" data-reveal>{screens.title}</h2>
+          <p class="cols-wide case-text" data-reveal>{screens.body}</p>
+        </div>
+        <ul class="screens-rail" data-case-rail>
+          {screens.items.map((item) => (
+            <li>
+              <img src={item.src} alt={item.alt} width="780" height="1688" loading="lazy" decoding="async" />
+              <p class="t-small">{item.caption}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {gallery.length > 0 && (
+      <section class="wrap case-gallery">
+        {gallery.map((image, index) => (
+          <figure data-reveal data-case-drift={index % 2 === 0 ? "30" : "-30"}>
+            <img src={image.src} width={image.width} height={image.height} alt={image.alt} loading="lazy" decoding="async" />
+            <figcaption class="t-small">{image.caption}</figcaption>
+          </figure>
+        ))}
+      </section>
+    )}
+
+    {/* The long part: a list of chapters that stays put and shows where you are. */}
+    <section class="part wrap" aria-labelledby="chapters-heading">
+      <div class="cols">
+        <div class="case-index">
+          <h2 id="chapters-heading" class="part-heading">{chaptersLabel}</h2>
+          <ol data-case-index>
+            <span class="case-index-marker" aria-hidden="true"></span>
+            {chapters.map((chapter, index) => (
+              <li><a href={`#c-${index}`}>{chapter.title}</a></li>
+            ))}
+          </ol>
+        </div>
+        <div class="cols-wide case-chapters">
+          {chapters.map((chapter, index) => (
+            <section id={`c-${index}`} class="case-chapter" data-case-chapter>
+              <h3 class="case-chapter-title" data-reveal>{chapter.title}</h3>
+              <p class="case-text" data-reveal>{chapter.body}</p>
+              {chapter.points && (
+                <ul class="case-points" data-reveal-group>
+                  {chapter.points.map((point) => <li>{point}</li>)}
+                </ul>
+              )}
+            </section>
           ))}
         </div>
       </div>
     </section>
 
-    <section class="border-t border-zinc-200 bg-zinc-50 px-6 py-16 dark:border-zinc-800 dark:bg-zinc-900/40 sm:py-20">
-      <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.7fr_1.3fr]">
-        <h2 class="border-l-2 border-violet-400 pl-4 text-xs font-semibold uppercase tracking-[0.28em] text-zinc-400">
-          {messages.next.title}
-        </h2>
-        <p class="max-w-3xl text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-          {messages.next.body}
-        </p>
+    {/* The next project waits in its own color, with its capture rising from the edge. */}
+    <a href={`/${lang}/projects/${nextProject.slug}/`} class:list={["case-next", `tile-${nextProject.slug}`]} aria-label={`${nextLabel}: ${nextProject.name}`}>
+      <div class="wrap case-next-copy">
+        <p class="t-body">{nextLabel}</p>
+        <p class="case-next-name"><span style={`view-transition-name: name-${nextProject.slug}`} class="inline-block">{nextProject.name}</span></p>
+        <p class="t-lead case-next-tagline">{nextProject.tagline}</p>
       </div>
-    </section>
+      <div class="case-next-shot" data-case-next>
+        <img src={shots[nextProject.slug]} alt="" width="2000" height="1250" loading="lazy" decoding="async" style={`view-transition-name: shot-${nextProject.slug}`} />
+      </div>
+    </a>
   </main>
+
+  <script>
+    import { animate, inView, scroll } from "motion";
+
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // Which chapter is on screen: the marker slides to it in the fixed list.
+    const index = document.querySelector<HTMLElement>("[data-case-index]");
+    const chapters = Array.from(document.querySelectorAll<HTMLElement>("[data-case-chapter]"));
+    if (index && chapters.length) {
+      const links = Array.from(index.querySelectorAll<HTMLAnchorElement>("a"));
+      let current = -1;
+      const mark = () => {
+        const line = window.innerHeight * 0.4;
+        let active = 0;
+        chapters.forEach((chapter, at) => {
+          if (chapter.getBoundingClientRect().top <= line) active = at;
+        });
+        if (active === current) return;
+        current = active;
+        links.forEach((link, at) => link.toggleAttribute("data-current", at === active));
+        const item = links[active].parentElement!;
+        index.style.setProperty("--y", `${item.offsetTop}px`);
+        index.style.setProperty("--h", `${item.offsetHeight}px`);
+      };
+      mark();
+      window.addEventListener("scroll", mark, { passive: true });
+      window.addEventListener("resize", () => { current = -1; mark(); });
+    }
+
+    if (!calm) {
+      // The capture starts a little small and grows as the hero leaves.
+      const visual = document.querySelector<HTMLElement>("[data-case-visual]");
+      const hero = visual?.closest<HTMLElement>(".case-hero");
+      if (visual && hero) {
+        scroll(animate(visual, { scale: [0.9, 1.04], y: [0, -24] }, { ease: "linear" }), { target: hero, offset: ["start start", "end start"] });
+      }
+
+      // The two gallery pictures drift in opposite directions.
+      document.querySelectorAll<HTMLElement>("[data-case-drift]").forEach((figure) => {
+        const distance = Number(figure.dataset.caseDrift);
+        const picture = figure.querySelector("img");
+        if (picture) scroll(animate(picture, { y: [distance, -distance] }, { ease: "linear" }), { target: figure, offset: ["start end", "end start"] });
+      });
+
+      // The row of phones slides sideways as it crosses the screen.
+      const rail = document.querySelector<HTMLElement>("[data-case-rail]");
+      if (rail) {
+        const spare = () => Math.max(0, rail.scrollWidth - document.documentElement.clientWidth);
+        scroll(
+          (progress: number) => {
+            rail.style.transform = `translate3d(${(-progress * spare()).toFixed(1)}px, 0, 0)`;
+          },
+          { target: rail, offset: ["start end", "end start"] },
+        );
+      }
+
+      // Numbers count up once, when they come into view.
+      document.querySelectorAll<HTMLElement>("[data-count]").forEach((node) => {
+        const end = Number(node.dataset.count);
+        node.textContent = "0";
+        inView(node, () => {
+          animate(0, end, { duration: 1.2, ease: [0.16, 1, 0.3, 1], onUpdate: (value) => { node.textContent = String(Math.round(value)); } });
+        }, { margin: "0px 0px -10% 0px" });
+      });
+
+      // The next project's capture rises as the end of the page arrives.
+      const next = document.querySelector<HTMLElement>("[data-case-next]");
+      if (next) {
+        scroll(animate(next, { y: ["34%", "0%"], scale: [0.92, 1] }, { ease: "linear" }), { target: next.parentElement!, offset: ["start end", "end end"] });
+      }
+    }
+  </script>
 </BaseLayout>

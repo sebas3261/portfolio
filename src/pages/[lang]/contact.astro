@@ -11,73 +11,98 @@ export function getStaticPaths() {
 
 const lang = Astro.params.lang === "es" ? "es" : "en";
 const messages = lang === "es" ? es : en;
-const emailHref = `mailto:${messages.email}`;
+const c = messages.composer;
+
+// Each reason is a ready-to-send email: its address, subject and the lines worth answering.
+const drafts = c.reasons.map((reason) => {
+  const to = reason.company ? messages.company.email : messages.email;
+  const opening = `${c.legend} ${reason.label}.`;
+  const body = [c.greeting, opening, ...reason.lines].join("\n\n");
+  return {
+    ...reason,
+    to,
+    opening,
+    href: `mailto:${to}?subject=${encodeURIComponent(reason.subject)}&body=${encodeURIComponent(body + " ")}`,
+  };
+});
 ---
 
-<BaseLayout lang={lang} messages={messages}>
+<BaseLayout lang={lang} messages={messages} reveal={false}>
   <NavBar lang={lang} />
 
-  <main class="bg-white text-zinc-950 dark:bg-zinc-950 dark:text-white">
-    <section class="relative isolate overflow-hidden px-6 pt-28 pb-12 sm:pt-36 sm:pb-16">
-      <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,rgba(99,102,241,0.08),transparent_60%)]"></div>
-      <div class="mx-auto max-w-7xl">
-        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-indigo-500 dark:text-indigo-300">{messages.eyebrow}</p>
-        <h1 class="mt-5 max-w-4xl text-4xl font-semibold leading-[1.05] tracking-tight sm:text-6xl lg:text-7xl">{messages.heading}</h1>
-        <p class="mt-6 max-w-2xl text-lg leading-8 text-zinc-500 dark:text-zinc-400">{messages.intro}</p>
-        <p class="mt-6 text-xs font-medium uppercase tracking-[0.15em] text-zinc-400">{messages.location}</p>
-      </div>
-    </section>
+  <main class="contact-world bg-page text-ink">
+    <div class="wrap contact">
+      <div class="contact-copy">
+        <h1 class="contact-title fade-up">{messages.heading}</h1>
+        <p class="t-lead fade-up" style="--delay:80ms">{messages.intro}</p>
 
-    <section class="px-6 pb-16 sm:pb-20">
-      <div class="mx-auto grid max-w-7xl gap-6 md:grid-cols-2">
-        <article class="flex flex-col rounded-2xl border border-zinc-200 bg-zinc-50/70 p-6 dark:border-zinc-800 dark:bg-zinc-900/40 sm:p-9">
-          <p class="text-xs font-semibold uppercase tracking-[0.15em] text-zinc-400">{messages.personal.label}</p>
-          <div class="mt-6 flex items-center gap-4">
-            <img src="/images/about/sebastian.jpg" alt="" width="64" height="64" class="size-16 rounded-full object-cover object-[50%_85%]" />
-            <h2 class="text-2xl font-semibold tracking-tight">{messages.personal.title}</h2>
-          </div>
-          <p class="mt-5 max-w-lg text-sm leading-7 text-zinc-500 dark:text-zinc-400">{messages.personal.body}</p>
-          <a href={emailHref} class="mt-6 w-fit break-all text-xl font-semibold tracking-tight transition-colors hover:text-indigo-500 sm:text-2xl">{messages.email}</a>
-          <div class="mt-auto pt-8">
-            <a href={emailHref} class="inline-flex items-center gap-3 rounded-full bg-zinc-950 px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-indigo-600 dark:bg-white dark:text-zinc-950 dark:hover:bg-indigo-200">{messages.personal.cta}<span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-        <article class="flex flex-col rounded-2xl border border-indigo-400/20 bg-[radial-gradient(ellipse_at_top_right,rgba(99,102,241,0.16),transparent_70%)] bg-zinc-950 p-6 text-white sm:p-9">
-          <p class="text-xs font-semibold uppercase tracking-[0.15em] text-indigo-300">{messages.company.label}</p>
-          <div class="mt-6 flex items-center gap-4">
-            <img src="/images/vaul/vaul-white.svg" alt="" width="64" height="40" class="h-10 w-16 object-contain" />
-            <h2 class="text-2xl font-semibold tracking-tight">{messages.company.title}</h2>
-          </div>
-          <p class="mt-5 max-w-lg text-sm leading-7 text-zinc-400">{messages.company.body}</p>
-          <a href={`mailto:${messages.company.email}`} class="mt-6 w-fit break-all text-xl font-semibold tracking-tight transition-colors hover:text-indigo-300 sm:text-2xl">{messages.company.email}</a>
-          <div class="mt-auto pt-8">
-            <a href={`https://vaulsoftware.com/${lang}/contact/`} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 rounded-full border border-white/20 px-5 py-3 text-sm font-semibold transition-colors hover:border-indigo-300 hover:bg-white/5">{messages.company.cta}<span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-      </div>
-    </section>
+        <fieldset class="reasons fade-up" style="--delay:160ms">
+          <legend class="t-small">{c.legend}</legend>
+          {drafts.map((draft, index) => (
+            <label class="reason">
+              <input type="radio" name="reason" value={draft.id} checked={index === 0} />
+              <span>{draft.label}</span>
+            </label>
+          ))}
+        </fieldset>
 
-    <section class="border-t border-zinc-200 px-6 py-14 dark:border-zinc-800 sm:py-16">
-      <div class="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-500 dark:text-indigo-300">{messages.brief.eyebrow}</p>
-          <h2 class="mt-4 max-w-md text-3xl font-semibold tracking-tight">{messages.brief.title}</h2>
-          <p class="mt-4 max-w-md text-sm leading-7 text-zinc-500 dark:text-zinc-400">{messages.brief.intro}</p>
-        </div>
-        <ol class="space-y-5">
-          {messages.brief.items.map((item, index) => <li class="flex gap-5 border-t border-zinc-200 pt-5 dark:border-zinc-800"><span class="text-xs font-semibold text-indigo-500 dark:text-indigo-300">0{index + 1}</span><div><h3 class="font-semibold">{item.title}</h3><p class="mt-2 text-sm leading-6 text-zinc-500 dark:text-zinc-400">{item.body}</p></div></li>)}
-        </ol>
+        <p class="contact-place t-small fade-up" style="--delay:240ms" data-place data-live={c.placeLive} data-locale={lang === "es" ? "es-CO" : "en-US"}>{c.place}</p>
       </div>
-    </section>
-    <section class="border-t border-zinc-200 px-6 py-8 dark:border-zinc-800">
-      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-5">
-        <p class="text-sm text-zinc-500 dark:text-zinc-400">{messages.linksLabel}</p>
-        <div class="flex items-center gap-6 text-sm font-semibold">
-          <a href={`/${lang}/projects/`} class="hover:text-indigo-500">{lang === "es" ? "Proyectos" : "Projects"} ↗</a>
-          <a href="https://github.com/sebas3261" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-500">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/sebastian-sanchez-sandoval" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-500">LinkedIn ↗</a>
-        </div>
+
+      <div class="letter fade-up" style="--delay:200ms" aria-live="polite">
+        {drafts.map((draft) => (
+          <article class="draft" data-draft={draft.id}>
+            <dl class="draft-head">
+              <div><dt>{c.to}</dt><dd>{draft.to}</dd></div>
+              <div><dt>{c.subject}</dt><dd>{draft.subject}</dd></div>
+            </dl>
+            <div class="draft-body">
+              <p>{c.greeting}</p>
+              <p>{draft.opening}</p>
+              {draft.lines.map((line) => <p class="draft-line">{line}</p>)}
+            </div>
+            {draft.note && <p class="draft-note t-small">{draft.note}</p>}
+            <p class="draft-actions">
+              <a href={draft.href} class="btn">{c.open}</a>
+              <button type="button" class="text-link t-body" data-copy={draft.to} data-copied={c.copied}>{c.copy}</button>
+            </p>
+          </article>
+        ))}
       </div>
-    </section>
+    </div>
+
+    <div class="wrap contact-foot">
+      <p class="t-small">{messages.elsewhere.title}</p>
+      <p class="t-body flex flex-wrap gap-x-7 gap-y-2">
+        <a href="https://github.com/sebas3261" target="_blank" rel="noopener noreferrer" class="text-link">GitHub</a>
+        <a href="https://www.linkedin.com/in/sebastian-sanchez-sandoval" target="_blank" rel="noopener noreferrer" class="text-link">LinkedIn</a>
+        <a href={`https://vaulsoftware.com/${lang}/`} target="_blank" rel="noopener noreferrer" class="text-link">{messages.vaulSite}</a>
+        <a href={`/${lang}/projects/`} class="text-link">{messages.elsewhere.projects}</a>
+      </p>
+    </div>
   </main>
 </BaseLayout>
+
+<script>
+  // The clock and the copy button are extras: the page works without them.
+  const place = document.querySelector<HTMLElement>("[data-place]");
+  if (place?.dataset.live) {
+    const format = new Intl.DateTimeFormat(place.dataset.locale, { hour: "numeric", minute: "2-digit", timeZone: "America/Bogota" });
+    const tick = () => { place.textContent = place.dataset.live!.replace("{time}", format.format(new Date())); };
+    tick();
+    setInterval(tick, 30_000);
+  }
+
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((button) => {
+    const label = button.textContent ?? "";
+    button.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(button.dataset.copy ?? "");
+        button.textContent = button.dataset.copied ?? label;
+        setTimeout(() => { button.textContent = label; }, 1800);
+      } catch {
+        // No clipboard access: the address is visible in the letter.
+      }
+    });
+  });
+</script>

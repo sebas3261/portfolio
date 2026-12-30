@@ -1,96 +1,72 @@
 {
   "title": "Sobre mí | Sebastian Sanchez",
-  "description": "Conoce más sobre Sebastian Sanchez Sandoval, ingeniero de software enfocado en backend, web, aplicaciones móviles en producción y arquitectura mantenible.",
+  "description": "Sebastian Sanchez Sandoval, ingeniero de software en Colombia y fundador de VAUL Software. Cómo trabaja, qué está haciendo ahora y con qué herramientas.",
   "ogTitle": "Sobre mí | Sebastian Sanchez",
-  "ogDescription": "Ingeniero de software enfocado en sistemas escalables, arquitectura limpia e ingeniería de producto cuidadosa.",
+  "ogDescription": "Ingeniero de software en Colombia y fundador de VAUL Software.",
   "ogImageAlt": "Sebastian Sanchez — Sobre mí",
-  "eyebrow": "Sobre mí",
-  "heading": "Ingeniero de software. Creador de productos.",
-  "intro": "Soy Sebastian Sanchez Sandoval, ingeniero de software y fundador de VAUL Software. Desde Colombia, desarrollo productos propios y soluciones para negocios, conectando backend, web y aplicaciones móviles.",
+  "heading": "Sobre mí",
+  "intro": "Soy Sebastian Sanchez Sandoval, ingeniero de software en Colombia. Fundé VAUL Software para construir productos propios y software para negocios.",
   "photoAlt": "Retrato de Sebastian Sanchez",
-  "profileLabel": "Perfil",
-  "profileNote": "Backend, web y mobile. Mentalidad de producto por costumbre.",
-  "quickFacts": [
-    {
-      "label": "Ubicación",
-      "value": "Colombia"
-    },
-    {
-      "label": "Enfoque",
-      "value": "Java, web y mobile"
-    },
-    {
-      "label": "Disponibilidad",
-      "value": "Remoto"
-    }
-  ],
-  "bio": "Me interesa el recorrido completo: entender una necesidad, convertirla en software y seguir mejorándolo cuando llega a las personas.",
   "story": {
-    "title": "Lo que me mueve",
+    "title": "Lo que hago",
     "paragraphs": [
-      "Con CourtRank he trabajado ese ciclo de punta a punta: modelado de datos, APIs, interfaces web y móviles, despliegue e iteración. Tener una app iOS publicada y una web en producción ha hecho que las decisiones técnicas tengan consecuencias concretas.",
-      "PlayZone VIP representa otra parte de mi trabajo: escuchar a un cliente y traducir sus necesidades en una web clara, adaptable a móviles y publicada. MVNEX me da espacio para explorar C++, herramientas de terminal y la experiencia de los desarrolladores.",
-      "Me gusta moverme entre estas tres perspectivas: quien usa el producto, quien necesita que el negocio funcione y quien tendrá que mantener el código. Ese cruce orienta las decisiones que tomo."
+      "Mi base es el backend: Java, Spring Boot y PostgreSQL. A partir de ahí fui sumando web y apps, porque quería poder llevar un producto completo y no solo una de sus partes.",
+      "Con Nariyu hice el recorrido completo. Es una tienda en línea que no depende de una plataforma: diseñé el modelo de datos, escribí el backend, la tienda y el panel con el que el equipo la opera, y monté el servidor donde corre. Con una tienda abierta al público, cada decisión técnica tiene una consecuencia concreta.",
+      "PlayZone VIP me enseñó otra parte del oficio: escuchar a un cliente y convertir lo que necesita en un sitio claro y publicado. MVNEX es mi espacio para aprender C++ y pensar en cómo se siente una herramienta en la terminal."
     ]
   },
   "now": {
-    "title": "Ahora mismo",
+    "title": "Ahora",
     "items": [
-      "Terminando mi carrera de Ingeniería Informática en la Universidad de La Sabana.",
-      "Desarrollando VAUL Software, CourtRank y MVNEX.",
-      "Preparándome para la certificación AWS Certified Solutions Architect – Associate.",
-      "Abierto a proyectos freelance, colaboración y oportunidades remotas."
+      "Terminando Ingeniería Informática en la Universidad de La Sabana.",
+      "Operando y mejorando Nariyu con VAUL Software.",
+      "Preparando la certificación AWS Certified Solutions Architect – Associate.",
+      "Abierto a proyectos y a oportunidades en remoto."
     ]
   },
-  "focus": {
-    "title": "Del sistema a la experiencia.",
+  "values": {
+    "title": "Cómo trabajo",
     "items": [
       {
-        "title": "Sistemas backend",
-        "body": "Java 17, Spring Boot, REST APIs, microservicios, Maven, Flyway y PostgreSQL. Me gusta construir cosas que escalen bien y fallen de forma predecible."
+        "title": "Primero entiendo el problema",
+        "body": "Antes de decidir cómo construir algo, quiero saber qué tiene que hacer y para quién."
       },
       {
-        "title": "Desarrollo web",
-        "body": "Desde Next.js y Astro hasta TypeScript plano. Me importan los frontends rápidos, accesibles y mantenibles."
+        "title": "Prefiero algo real en uso",
+        "body": "Pongo una primera versión frente a quien la va a usar y la mejoro con lo que pasa ahí."
       },
       {
-        "title": "Mobile",
-        "body": "React Native y Expo para productos multiplataforma. Me enfoco en la conexión entre el UX móvil y los sistemas detrás."
-      },
-      {
-        "title": "Arquitectura",
-        "body": "Separación limpia, límites claros, tradeoffs honestos. Intento hacer la complejidad manejable, no esconderla."
+        "title": "Escribo para quien viene después",
+        "body": "El código se lee muchas más veces de las que se escribe. Nombres claros, reglas en un solo lugar y pruebas."
       }
     ]
   },
   "stack": {
-    "title": "Stack",
+    "title": "Herramientas",
     "categories": [
       {
         "name": "Backend",
         "items": [
+          "TypeScript",
+          "Node.js",
+          "Fastify",
+          "Prisma",
           "Java 17",
           "Spring Boot",
-          "Node.js",
-          "PostgreSQL",
-          "REST APIs",
-          "Maven",
-          "Flyway"
+          "PostgreSQL"
         ]
       },
       {
-        "name": "Frontend",
+        "name": "Web",
         "items": [
-          "JavaScript",
-          "TypeScript",
+          "Astro",
           "React",
           "Next.js",
-          "Astro",
           "Tailwind CSS"
         ]
       },
       {
-        "name": "Mobile",
+        "name": "Apps",
         "items": [
           "React Native",
           "Expo"
@@ -99,67 +75,31 @@
       {
         "name": "Infraestructura",
         "items": [
-          "AWS",
-          "EC2",
-          "RDS",
-          "IAM",
-          "VPC",
           "Docker",
+          "Cloudflare Workers",
+          "AWS",
           "GitHub Actions",
-          "Nginx"
+          "Prometheus",
+          "Grafana"
+        ]
+      },
+      {
+        "name": "Idiomas",
+        "items": [
+          "Español nativo",
+          "Inglés B2"
         ]
       }
     ]
   },
-  "values": {
-    "title": "Cómo trabajo",
-    "items": [
-      {
-        "title": "Entender primero",
-        "body": "Quiero saber qué necesita hacer el producto antes de decidir cómo construirlo."
-      },
-      {
-        "title": "Lanzar, luego mejorar",
-        "body": "El software que funciona supera a los planes perfectos. Prefiero poner algo real frente a usuarios e iterar."
-      },
-      {
-        "title": "Mantenible por diseño",
-        "body": "El código se lee mucho más de lo que se escribe. La claridad y la consistencia me importan mucho."
-      }
-    ]
-  },
-  "outsideCode": {
-    "title": "También soy",
-    "items": [
-      "Español nativo",
-      "Inglés B2",
-      "Curioso por defecto",
-      "Deportista casual",
-      "Un poco obsesivo con los detalles"
-    ],
-    "intro": "También hay vida fuera del código. El deporte, la curiosidad y los detalles forman parte de cómo miro los problemas."
+  "company": {
+    "title": "VAUL Software",
+    "body": "Es la empresa que fundé para reunir mis productos y el software que hago para clientes. Nariyu, Sweet Match y PlayZone VIP salieron de ahí.",
+    "cta": "Conocer VAUL Software"
   },
   "cta": {
-    "projects": "Ver mis proyectos",
-    "contact": "Escribeme"
-  },
-  "company": {
-    "eyebrow": "La empresa que estoy construyendo",
-    "title": "VAUL Software",
-    "body": "Fundé VAUL Software para reunir mis productos propios y el desarrollo de soluciones para clientes. Es donde conecto lo que aprendo construyendo software con necesidades concretas de negocios.",
-    "cta": "Conocer VAUL Software",
-    "projects": [
-      {
-        "name": "CourtRank",
-        "body": "Producto propio para clubes de pádel.",
-        "slug": "courtrank"
-      },
-      {
-        "name": "PlayZone VIP",
-        "body": "Desarrollo web para un cliente.",
-        "slug": "playzone-vip"
-      }
-    ]
-  },
-  "photoLabel": "Fotografía ilustrativa"
+    "title": "¿Hablamos?",
+    "projects": "Ver proyectos",
+    "contact": "Escríbeme"
+  }
 }

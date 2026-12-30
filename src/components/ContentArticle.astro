@@ -39,91 +39,80 @@ const messages = {
 };
 ---
 
-<BaseLayout lang={lang} messages={messages}>
-  <NavBar lang={lang} variant={post.cover ? "heroDark" : undefined} />
+<BaseLayout lang={lang} messages={messages} reveal={false}>
+  <NavBar lang={lang} />
 
-  <main class="bg-white text-zinc-950 dark:bg-zinc-950 dark:text-white">
-    <article>
-      <header
-        class:list={[
-          "relative overflow-hidden px-6 pb-16 pt-28 sm:pb-20 sm:pt-40",
-          post.cover
-            ? "min-h-[72svh] bg-zinc-950 text-white md:min-h-[78dvh]"
-            : "bg-zinc-50 dark:bg-zinc-900/40",
-        ]}
-      >
-        {post.cover && (
-          <>
-            <img
-              src={post.cover}
-              alt=""
-              class="absolute inset-0 z-0 h-full w-full object-cover opacity-90"
-              loading="eager"
-              decoding="async"
-            />
-            <div class="absolute inset-0 z-10 bg-[linear-gradient(90deg,rgba(9,9,11,0.68)_0%,rgba(9,9,11,0.42)_42%,rgba(9,9,11,0.04)_100%)]"></div>
-            <div class="absolute inset-0 z-10 bg-[radial-gradient(circle_at_72%_42%,rgba(255,255,255,0.22),transparent_30%)]"></div>
-          </>
-        )}
-        <div class="relative z-20 mx-auto flex min-h-[calc(72svh-11rem)] max-w-6xl items-end md:min-h-[calc(78dvh-12rem)]">
-          <div class="max-w-3xl">
-            <a
-              href={`/${lang}/${section}/`}
-              class:list={[
-                "inline-flex items-center gap-2 text-sm font-semibold transition-colors",
-                post.cover
-                  ? "text-zinc-300 hover:text-white"
-                  : "text-zinc-500 hover:text-zinc-950 dark:text-zinc-400 dark:hover:text-white",
-              ]}
-            >
-              <span aria-hidden="true">←</span>
-              {blogMessages.eyebrow}
-            </a>
-            <p
-              class:list={[
-                "mt-10 text-xs font-semibold uppercase tracking-[0.28em]",
-                post.cover ? "text-zinc-300" : "text-sky-500 dark:text-sky-400",
-              ]}
-            >
-              {blogMessages.publishedLabel} · {date}
-            </p>
-            <h1 class="mt-5 text-4xl font-semibold tracking-tight sm:text-6xl lg:text-7xl">
-              {post.title}
-            </h1>
-            <span class="mt-6 block h-1 w-24 bg-gradient-to-r from-sky-400 via-violet-400 to-emerald-400"></span>
-            <p
-              class:list={[
-                "mt-6 text-lg leading-8 sm:text-xl",
-                post.cover ? "max-w-2xl text-zinc-300" : "text-zinc-500 dark:text-zinc-400",
-              ]}
-            >
-              {post.description}
-            </p>
-            <div class="mt-8 flex flex-wrap gap-2">
-              {post.tags.map((tag) => (
-                <span
-                  class:list={[
-                    "rounded-full border px-3 py-1 text-xs font-medium",
-                    post.cover
-                      ? "border-white/15 bg-white/10 text-zinc-200 backdrop-blur-sm"
-                      : "border-zinc-200 bg-white text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400",
-                  ]}
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
+  <main class:list={["reading-world bg-page text-ink", `reading-${section}`]}>
+    <div class="read-bar" aria-hidden="true"><span data-read-bar></span></div>
+    <article data-article>
+      <header class="wrap article-head">
+        <a href={`/${lang}/${section}/`} class="text-link t-small fade-up">{blogMessages.eyebrow}</a>
+        <h1 class="article-title fade-up" style="--delay:60ms">{post.title}</h1>
+        <p class="t-lead article-lede fade-up" style="--delay:140ms">{post.description}</p>
+        <p class="t-small text-ink-2 fade-up" style="--delay:200ms">
+          <time datetime={post.date.toISOString()}>{date}</time>{post.tags.length > 0 && <span class="article-tags">{post.tags.join(", ")}</span>}
+        </p>
       </header>
 
-      <section class="border-t border-zinc-200 px-6 py-14 dark:border-zinc-800 sm:py-20">
+      {post.cover && (
+        <div class="wrap">
+          <div class="article-cover" data-article-cover>
+            <img src={post.cover} alt={post.coverAlt ?? ""} class="portrait-open" loading="eager" decoding="async" />
+          </div>
+        </div>
+      )}
+
+      <section class="wrap article-body">
         <div class="blog-content mx-auto max-w-3xl">
           {Content ? <Content /> : <NotionBlocks blocks={post.source === "notion" ? post.blocks : []} />}
         </div>
       </section>
     </article>
   </main>
+
+  <script>
+    // Reading progress and a slow drift on the cover. Both follow the scroll; neither is needed to read.
+    import { animate, scroll } from "motion";
+
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const article = document.querySelector<HTMLElement>("[data-article]");
+      const bar = document.querySelector<HTMLElement>("[data-read-bar]");
+      if (article && bar) {
+        scroll(animate(bar, { scaleX: [0, 1] }, { ease: "linear" }), { target: article, offset: ["start start", "end end"] });
+      }
+
+      const cover = document.querySelector<HTMLElement>("[data-article-cover] img");
+      if (cover) {
+        scroll(animate(cover, { y: ["-6%", "6%"], scale: [1.12, 1.12] }, { ease: "linear" }), { target: cover.parentElement!, offset: ["start end", "end start"] });
+      }
+
+      // Headings, code and pictures settle in as the reader reaches them. Anything at or above
+      // the bottom of the screen is shown, so jumping down the page never leaves a gap.
+      let waiting = Array.from(document.querySelectorAll<HTMLElement>(".blog-content :is(h2, h3, pre, img, blockquote, figure)")).filter(
+        (element) => element.getBoundingClientRect().top > window.innerHeight,
+      );
+      waiting.forEach((element) => {
+        element.style.opacity = "0";
+      });
+      let queued = false;
+      const show = () => {
+        queued = false;
+        const line = window.innerHeight * 0.92;
+        waiting = waiting.filter((element) => {
+          if (element.getBoundingClientRect().top > line) return true;
+          animate(element, { opacity: [0, 1], y: [18, 0] }, { type: "spring", stiffness: 260, damping: 32 });
+          return false;
+        });
+        if (!waiting.length) window.removeEventListener("scroll", onScroll);
+      };
+      const onScroll = () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(show);
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
+  </script>
 
   <script is:inline define:vars={{ postSlug: post.slug, postTitle: post.title, lang, section }}>
     (function () {

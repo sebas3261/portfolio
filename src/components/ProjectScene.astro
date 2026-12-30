@@ -1,0 +1,80 @@
+---
+// One project as a full-screen scene on the home page. The scene pins while the
+// capture of the live site scrolls inside its frame (see src/scripts/motion.ts).
+import ProjectVisual from "./ProjectVisual.astro";
+
+interface Project {
+  slug: string;
+  name: string;
+  kind: string;
+  tagline: string;
+  url: string;
+  urlLabel: string;
+  facts?: string[];
+}
+interface Props {
+  project: Project;
+  lang: string;
+  caseStudyCta: string;
+  openCta: string;
+}
+const { project, lang, caseStudyCta, openCta } = Astro.props;
+const es = lang === "es";
+const caseHref = `/${lang}/projects/${project.slug}/`;
+
+// Tall captures of the live sites, 1440px wide.
+const captures: Record<string, { src: string; height: number; phone?: string; frame?: string }> = {
+  nariyu: { src: "/images/projects/nariyu-scroll.webp", height: 4300, phone: "/images/projects/nariyu-mobile-product.webp", frame: "#2a201c" },
+  sweetmatch: { src: "/images/projects/sweetmatch-scroll.webp", height: 4214, phone: "/images/projects/sweetmatch-mobile-product.webp", frame: "#2b1512" },
+  "playzone-vip": { src: "/images/projects/playzone-scroll.webp", height: 3222, phone: "/images/projects/playzone-mobile-home.webp", frame: "#16181a" },
+  // A command-line tool: its site in the frame, and a terminal where the others have a phone.
+  mvnex: { src: "/images/projects/mvnex-scroll.webp", height: 3551 },
+};
+const capture = captures[project.slug];
+const terminalLabel = es ? "Terminal con tres comandos de mvnex" : "Terminal with three mvnex commands";
+const alt = es ? `Recorrido por el sitio de ${project.name}` : `A scroll through the ${project.name} site`;
+const phoneAlt = es ? `${project.name} en un teléfono` : `${project.name} on a phone`;
+---
+
+<div class="scene-track" style={`--pan:${capture ? 1 : 0.35}`} data-scene>
+  <article class:list={["scene", `tile-${project.slug}`]}>
+    <div class="scene-inner wrap cols" data-scene-inner>
+      <div class="scene-copy">
+        <div>
+          <p class="t-small scene-dim">{project.kind}</p>
+          <h3 class="scene-name" style={`view-transition-name: name-${project.slug}`}>{project.name}</h3>
+          <p class="t-lead scene-dim scene-tagline">{project.tagline}</p>
+        </div>
+        <div>
+          {project.facts && (
+            <ul class="tile-facts scene-facts t-small">
+              {project.facts.map((fact) => <li>{fact}</li>)}
+            </ul>
+          )}
+          <p class="scene-actions">
+            <a href={caseHref} class="scene-btn">{caseStudyCta}</a>
+            <a href={project.url} class="text-link t-small" target="_blank" rel="noopener noreferrer" aria-label={`${openCta} ${project.urlLabel}`}>{project.urlLabel}</a>
+          </p>
+        </div>
+      </div>
+      <div class="scene-visual cols-wide" data-scene-visual>
+        {capture ? (
+          <Fragment>
+            <div class="scene-frame" style={`view-transition-name: shot-${project.slug}`}>
+              <img src={capture.src} width="1440" height={capture.height} alt={alt} loading="lazy" decoding="async" data-scene-pan />
+            </div>
+            {capture.phone ? (
+              <img class="scene-phone" style={`--frame:${capture.frame}`} src={capture.phone} width="780" height="1688" alt={phoneAlt} loading="lazy" decoding="async" data-scene-phone />
+            ) : (
+              <div class="terminal scene-term" role="img" aria-label={terminalLabel} data-scene-phone data-terminal>
+                <pre aria-hidden="true"><code><span class="terminal-line" style="--line:0"><span class="terminal-prompt">$</span> mvnex init my-app</span><span class="terminal-line" style="--line:1"><span class="terminal-prompt">$</span> mvnex add lombok</span><span class="terminal-line" style="--line:2"><span class="terminal-prompt">$</span> mvn package</span></code></pre>
+              </div>
+            )}
+          </Fragment>
+        ) : (
+          <ProjectVisual slug={project.slug} lang={lang} settle={false} />
+        )}
+      </div>
+    </div>
+  </article>
+</div>

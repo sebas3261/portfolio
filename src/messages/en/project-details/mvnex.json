@@ -4,20 +4,39 @@
   "ogTitle": "MVNEX | Sebastian Sanchez",
   "ogDescription": "A C++ CLI for making Maven workflows feel simpler, faster, and more familiar.",
   "ogImageAlt": "MVNEX — Case study",
-  "back": "Back to projects",
+  "back": "Projects",
   "eyebrow": "Developer CLI",
   "name": "MVNEX",
   "headline": "An npm-like experience for working with Maven with less friction.",
   "summary": "MVNEX is a CLI that aims to simplify everyday Maven work: easier-to-remember commands, more direct workflows, and a lighter experience for Java projects. It is built in C++ as an exercise in tooling, command design, and systems judgment.",
   "meta": [
-    { "label": "Role", "value": "CLI / C++" },
-    { "label": "Status", "value": "In development" },
-    { "label": "Focus", "value": "Developer experience" }
+    {
+      "label": "Role",
+      "value": "CLI / C++"
+    },
+    {
+      "label": "Status",
+      "value": "In development"
+    },
+    {
+      "label": "Focus",
+      "value": "Developer experience"
+    }
   ],
   "links": [
-    { "label": "GitHub", "url": "https://github.com/sebas3261/mvnex" }
+    {
+      "label": "GitHub",
+      "url": "https://github.com/sebas3261/mvnex"
+    }
   ],
-  "stack": ["C++", "Maven", "CLI", "Developer Experience", "Linux", "Git"],
+  "stack": [
+    "C++",
+    "Maven",
+    "CLI",
+    "Developer Experience",
+    "Linux",
+    "Git"
+  ],
   "overviewLabel": "Overview",
   "problem": {
     "title": "Starting point",
@@ -31,7 +50,14 @@
   "role": {
     "title": "My role",
     "body": "This is a personal project, so my role covers command design, C++ implementation, manual testing, internal decisions, and documenting the learning. The goal is for the tool to feel useful, not just technically interesting.",
-    "items": ["CLI design", "C++ implementation", "Maven workflows", "Developer experience", "Debugging", "Technical documentation"]
+    "items": [
+      "CLI design",
+      "C++ implementation",
+      "Maven workflows",
+      "Developer experience",
+      "Debugging",
+      "Technical documentation"
+    ]
   },
   "sections": [
     {
@@ -74,7 +100,12 @@
       ]
     }
   ],
-  "highlights": ["CLI", "Maven", "C++", "Developer experience"],
+  "highlights": [
+    "CLI",
+    "Maven",
+    "C++",
+    "Developer experience"
+  ],
   "next": {
     "title": "Next",
     "body": "Keep refining the command syntax, add clear usage examples, and better document which Maven tasks each command simplifies."

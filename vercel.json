@@ -2,6 +2,26 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
+      "source": "/es/projects/courtrank",
+      "destination": "/es/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/es/projects/courtrank/",
+      "destination": "/es/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/courtrank",
+      "destination": "/en/projects/",
+      "permanent": true
+    },
+    {
+      "source": "/en/projects/courtrank/",
+      "destination": "/en/projects/",
+      "permanent": true
+    },
+    {
       "source": "/links/",
       "destination": "/es/links/",
       "permanent": true

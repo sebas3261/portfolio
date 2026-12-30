@@ -1,96 +1,72 @@
 {
   "title": "About | Sebastian Sanchez",
-  "description": "Learn more about Sebastian Sanchez Sandoval, a software engineer focused on backend systems, web applications, production mobile apps, and maintainable architecture.",
+  "description": "Sebastian Sanchez Sandoval, software engineer in Colombia and founder of VAUL Software. How he works, what he's doing now and the tools he uses.",
   "ogTitle": "About | Sebastian Sanchez",
-  "ogDescription": "Software engineer focused on scalable systems, clean architecture, and thoughtful product engineering.",
+  "ogDescription": "Software engineer in Colombia and founder of VAUL Software.",
   "ogImageAlt": "Sebastian Sanchez — About",
-  "eyebrow": "About",
-  "heading": "Software engineer. Product builder.",
-  "intro": "I’m Sebastian Sanchez Sandoval, a software engineer and founder of VAUL Software. Based in Colombia, I build my own products and software solutions for businesses across backend, web, and mobile.",
+  "heading": "About me",
+  "intro": "I'm Sebastian Sanchez Sandoval, a software engineer in Colombia. I founded VAUL Software to build my own products and software for businesses.",
   "photoAlt": "Portrait of Sebastian Sanchez",
-  "profileLabel": "Profile",
-  "profileNote": "Backend, web and mobile. Product-minded by habit.",
-  "quickFacts": [
-    {
-      "label": "Location",
-      "value": "Colombia"
-    },
-    {
-      "label": "Focus",
-      "value": "Java, web and mobile"
-    },
-    {
-      "label": "Availability",
-      "value": "Remote"
-    }
-  ],
-  "bio": "I care about the whole journey: understanding a need, turning it into software, and improving it once it reaches the people who use it.",
   "story": {
-    "title": "What drives me",
+    "title": "What I do",
     "paragraphs": [
-      "With CourtRank, I have worked through that cycle end to end: data modeling, APIs, web and mobile interfaces, deployment, and iteration. Having a published iOS app and a live website gives technical decisions concrete consequences.",
-      "PlayZone VIP represents another side of my work: listening to a client and translating their needs into a clear, responsive, published website. MVNEX gives me room to explore C++, terminal tools, and the developer experience.",
-      "I like moving between three perspectives: the person using the product, the person who needs the business to run, and the person who will maintain the code. That overlap shapes my decisions."
+      "My base is backend: Java, Spring Boot and PostgreSQL. From there I added web and apps, because I wanted to be able to carry a whole product and not just one of its parts.",
+      "With Nariyu I covered the whole path. It is an online store that doesn't depend on a platform: I designed the data model, wrote the backend, the storefront and the panel the team runs it from, and set up the server it runs on. With a store open to the public, every technical decision has a concrete consequence.",
+      "PlayZone VIP taught me another part of the job: listening to a client and turning what they need into a clear, published website. MVNEX is where I learn C++ and think about how a tool feels in the terminal."
     ]
   },
   "now": {
-    "title": "Right now",
+    "title": "Now",
     "items": [
       "Finishing my Computer Engineering degree at Universidad de La Sabana.",
-      "Building VAUL Software, CourtRank, and MVNEX.",
-      "Preparing for the AWS Certified Solutions Architect – Associate certification.",
-      "Open to freelance projects, collaboration and remote opportunities."
+      "Running and improving Nariyu with VAUL Software.",
+      "Preparing for the AWS Certified Solutions Architect – Associate exam.",
+      "Open to projects and remote opportunities."
     ]
   },
-  "focus": {
-    "title": "From the system to the experience.",
+  "values": {
+    "title": "How I work",
     "items": [
       {
-        "title": "Backend systems",
-        "body": "Java 17, Spring Boot, REST APIs, microservices, Maven, Flyway and PostgreSQL. I like building things that scale gracefully and fail predictably."
+        "title": "I understand the problem first",
+        "body": "Before deciding how to build something, I want to know what it has to do and for whom."
       },
       {
-        "title": "Web development",
-        "body": "From Next.js and Astro to plain TypeScript. I care about fast, accessible, and maintainable frontends."
+        "title": "I prefer something real in use",
+        "body": "I put a first version in front of the people who will use it and improve it with what happens there."
       },
       {
-        "title": "Mobile",
-        "body": "React Native and Expo for cross-platform products. I focus on the connection between mobile UX and the systems behind it."
-      },
-      {
-        "title": "Architecture",
-        "body": "Clean separation, clear boundaries, honest tradeoffs. I try to make complexity manageable, not hidden."
+        "title": "I write for whoever comes next",
+        "body": "Code is read far more often than it is written. Clear names, rules in one place and tests."
       }
     ]
   },
   "stack": {
-    "title": "Stack",
+    "title": "Tools",
     "categories": [
       {
         "name": "Backend",
         "items": [
+          "TypeScript",
+          "Node.js",
+          "Fastify",
+          "Prisma",
           "Java 17",
           "Spring Boot",
-          "Node.js",
-          "PostgreSQL",
-          "REST APIs",
-          "Maven",
-          "Flyway"
+          "PostgreSQL"
         ]
       },
       {
-        "name": "Frontend",
+        "name": "Web",
         "items": [
-          "JavaScript",
-          "TypeScript",
+          "Astro",
           "React",
           "Next.js",
-          "Astro",
           "Tailwind CSS"
         ]
       },
       {
-        "name": "Mobile",
+        "name": "Apps",
         "items": [
           "React Native",
           "Expo"
@@ -99,67 +75,31 @@
       {
         "name": "Infrastructure",
         "items": [
-          "AWS",
-          "EC2",
-          "RDS",
-          "IAM",
-          "VPC",
           "Docker",
+          "Cloudflare Workers",
+          "AWS",
           "GitHub Actions",
-          "Nginx"
+          "Prometheus",
+          "Grafana"
+        ]
+      },
+      {
+        "name": "Languages",
+        "items": [
+          "Native Spanish",
+          "English B2"
         ]
       }
     ]
   },
-  "values": {
-    "title": "How I work",
-    "items": [
-      {
-        "title": "Understand first",
-        "body": "I want to know what the product needs to do before deciding how to build it."
-      },
-      {
-        "title": "Ship, then improve",
-        "body": "Working software beats perfect plans. I'd rather put something real in front of users and iterate."
-      },
-      {
-        "title": "Keep it maintainable",
-        "body": "Code is read far more than it's written. Clarity and consistency matter a lot to me."
-      }
-    ]
-  },
-  "outsideCode": {
-    "title": "Also me",
-    "items": [
-      "Native Spanish",
-      "English B2",
-      "Curious by default",
-      "Casual sports person",
-      "A little obsessive about details"
-    ],
-    "intro": "There is life beyond code, too. Sports, curiosity, and attention to detail shape how I look at problems."
+  "company": {
+    "title": "VAUL Software",
+    "body": "It is the company I founded to bring together my own products and the software I build for clients. Nariyu, Sweet Match and PlayZone VIP came out of it.",
+    "cta": "Meet VAUL Software"
   },
   "cta": {
-    "projects": "See my projects",
-    "contact": "Get in touch"
-  },
-  "company": {
-    "eyebrow": "The company I am building",
-    "title": "VAUL Software",
-    "body": "I founded VAUL Software to bring together my own products and software development for clients. It is where I connect what I learn building software with concrete business needs.",
-    "cta": "Explore VAUL Software",
-    "projects": [
-      {
-        "name": "CourtRank",
-        "body": "An own product for padel clubs.",
-        "slug": "courtrank"
-      },
-      {
-        "name": "PlayZone VIP",
-        "body": "Web development for a client.",
-        "slug": "playzone-vip"
-      }
-    ]
-  },
-  "photoLabel": "Illustrative photograph"
+    "title": "Shall we talk?",
+    "projects": "See projects",
+    "contact": "Write to me"
+  }
 }

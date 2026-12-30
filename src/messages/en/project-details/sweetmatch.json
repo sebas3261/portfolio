@@ -1,0 +1,139 @@
+{
+  "title": "Sweet Match | Sebastian Sanchez",
+  "description": "Sweet Match case study: the online store of an artisan bakery in Cajicá, with Mercado Pago payments, scheduled deliveries and a panel for orders, recipes, costs and inventory.",
+  "ogTitle": "Sweet Match | Sebastian Sanchez",
+  "ogDescription": "A store in Astro on Cloudflare Workers, payments with Mercado Pago and a panel to cost recipes and manage orders.",
+  "ogImageAlt": "Sweet Match — Case study",
+  "back": "Projects",
+  "name": "Sweet Match",
+  "headline": "The online store of an artisan bakery in Cajicá, and the panel it uses to work out its costs and handle its orders.",
+  "summary": "Sweet Match makes brownies, muffins, cupcakes and desserts to order and delivers them in Cajicá and Chía. The store lets customers pick a presentation and flavors, charges with Mercado Pago and schedules the delivery. Behind it, a panel tells the bakery what has to be prepared today, how much each recipe costs and which ingredients are running low.",
+  "meta": [
+    {
+      "label": "My part",
+      "value": "Storefront, admin panel, payments and backend"
+    },
+    {
+      "label": "Status",
+      "value": "Live"
+    },
+    {
+      "label": "Year",
+      "value": "2026"
+    }
+  ],
+  "links": [
+    {
+      "label": "Visit sweetmatchbakery.com",
+      "url": "https://sweetmatchbakery.com/"
+    }
+  ],
+  "stack": [
+    "Astro",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Supabase",
+    "PostgreSQL",
+    "Mercado Pago",
+    "Cloudflare Workers",
+    "Fastify",
+    "Prisma",
+    "Expo"
+  ],
+  "overviewLabel": "Overview",
+  "stackLabel": "Built with",
+  "gallery": [
+    {
+      "src": "/images/projects/sweetmatch-desktop-product.webp",
+      "width": 2000,
+      "height": 1250,
+      "alt": "Sweet Match product page with the muffin presentations and their prices",
+      "caption": "Each product is put together by choosing presentation, flavor and extras."
+    },
+    {
+      "src": "/images/projects/sweetmatch-desktop-catalog.webp",
+      "width": 2000,
+      "height": 1250,
+      "alt": "Sweet Match dessert catalog",
+      "caption": "The catalog, with the products and categories the bakery manages from the panel."
+    }
+  ],
+  "problem": {
+    "title": "What had to be solved",
+    "body": "A bakery that works to order doesn't sell products off a shelf. Each order is prepared, has a delivery date and a price that depends on the presentation and the extras. And to know whether that price leaves a profit, you need to know what the recipe costs.",
+    "points": [
+      "Customers put their order together, pay online and choose when to receive it.",
+      "The price charged is always the right one, even if someone tampers with the browser.",
+      "The bakery knows what each preparation costs before setting its price."
+    ]
+  },
+  "role": {
+    "title": "My part",
+    "body": "I built the storefront, the admin panel and the payment integration, and I'm moving the data to its own backend.",
+    "items": [
+      "Storefront",
+      "Admin panel",
+      "Payments",
+      "Data model",
+      "Deployment"
+    ]
+  },
+  "sections": [
+    {
+      "title": "The storefront",
+      "body": "It is built with Astro, with React components only where there is interaction, and runs on Cloudflare Workers. It is the second version: the first was a single-page app, and I rebuilt it so it would load faster and Google could read every product.",
+      "points": [
+        "Products with presentations, flavors and extras, some of them required.",
+        "A cart that survives between visits, and checkout as a guest or with an account.",
+        "Delivery in Cajicá and Chía, with time windows and a minimum of four hours of preparation.",
+        "An email receipt with a private link to follow the order.",
+        "A form to request quotes for custom orders."
+      ]
+    },
+    {
+      "title": "Payments",
+      "body": "Charges go through Mercado Pago. Card details are typed into fields that belong to Mercado Pago, so they never pass through the store or get stored in it.",
+      "points": [
+        "The total is recalculated on the server before charging, and again in the function that creates the payment. A price altered in the browser is rejected.",
+        "Each payment attempt is reserved in the database with a unique key. If the customer submits twice, they are charged once.",
+        "When the provider's answer is uncertain, the attempt stays locked until the real status is checked.",
+        "The order status is read from the backend. Whatever the page address says confirms no payment."
+      ]
+    },
+    {
+      "title": "The panel",
+      "body": "The bakery manages everything from a panel separate from the store, open only to admin accounts.",
+      "points": [
+        "Orders with filters by status and today's deliveries.",
+        "Products with their recipe: the panel adds up the cost of the ingredients and suggests a price based on the margin and the Mercado Pago fee.",
+        "Ingredient inventory with an alert when one drops below its minimum.",
+        "Material purchases that add to the inventory when marked as received.",
+        "Contact messages and quote requests."
+      ]
+    },
+    {
+      "title": "A catalog that survives outages",
+      "body": "The shop window keeps a copy of the public data for 60 seconds. If the database stops answering, the store keeps showing the last valid copy for up to 15 minutes. Buying never uses a copy: prices, stock and delivery conditions are checked at that moment.",
+      "points": [
+        "A change made in the panel shows up in the store within a minute at most.",
+        "Sessions, orders and payments never enter that copy."
+      ]
+    },
+    {
+      "title": "Moving to its own backend",
+      "body": "The store started on Supabase. I'm now moving the database, the accounts and the files to its own backend with Fastify, Prisma and PostgreSQL, on the same infrastructure as Nariyu.",
+      "points": [
+        "Row-level access rules and database functions are kept exactly as they were.",
+        "Passwords use the same format, so every customer signs in with the one they already have.",
+        "Responses keep the same shape, so the store and the panel change as little as possible.",
+        "An admin app for the phone, built with Expo, shares its base with Nariyu's panel."
+      ]
+    }
+  ],
+  "highlights": [],
+  "next": {
+    "title": "What's next",
+    "body": "Finishing the migration to its own backend and releasing the admin app for the phone."
+  }
+}

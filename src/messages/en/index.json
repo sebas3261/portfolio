@@ -1,233 +1,98 @@
 {
   "title": "Sebastian Sanchez | Software Engineer",
-  "description": "Software Engineer building scalable backend systems, web applications, and mobile products with a focus on clean architecture and maintainable software.",
+  "description": "Sebastian Sanchez, software engineer in Colombia and founder of VAUL Software. He builds complete products: backend, web, apps and the infrastructure they run on.",
   "ogTitle": "Sebastian Sanchez | Software Engineer",
-  "ogDescription": "Building scalable backend systems, web applications, and mobile products.",
+  "ogDescription": "Software engineer and founder of VAUL Software. Backend, web, apps and infrastructure.",
   "ogImageAlt": "Sebastian Sanchez — Software Engineer",
   "hero": {
-    "eyebrow": "Sebastian Sanchez · Software engineer",
-    "heading": "From idea",
-    "description": "I build my own products and software solutions for businesses. As the founder of VAUL Software, my work spans backend systems, web, and mobile apps.",
-    "primaryCta": "View my work",
-    "secondaryCta": "Read about me",
-    "proof": [
-      "Real products.",
-      "Real users.",
-      "Real impact."
-    ],
-    "techLabel": "Tools I build with",
-    "scrollLabel": "Scroll",
-    "location": "Based in Colombia",
-    "availability": "Available remotely",
-    "technologies": [
-      {
-        "name": "Java",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg"
-      },
-      {
-        "name": "Spring Boot",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg"
-      },
-      {
-        "name": "TypeScript",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg"
-      },
-      {
-        "name": "React",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg"
-      },
-      {
-        "name": "React Native",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg"
-      },
-      {
-        "name": "Next.js",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg"
-      },
-      {
-        "name": "Astro",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/astro/astro-original.svg"
-      },
-      {
-        "name": "PostgreSQL",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg"
-      },
-      {
-        "name": "AWS",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg"
-      },
-      {
-        "name": "C++",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/cplusplus/cplusplus-original.svg"
-      },
-      {
-        "name": "Git",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg"
-      },
-      {
-        "name": "Docker",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg"
-      },
-      {
-        "name": "Node.js",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg"
-      },
-      {
-        "name": "Tailwind CSS",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg"
-      },
-      {
-        "name": "Vercel",
-        "icon": "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original.svg"
-      }
-    ],
-    "headingAccent": "to product.",
-    "portraitAlt": "Sebastian Sanchez on the Brooklyn Bridge",
-    "portraitCaption": "Founder of VAUL Software"
+    "name": "Sebastian Sanchez",
+    "heading": "Complete software, from idea to production.",
+    "description": "I'm a software engineer in Colombia and the founder of VAUL Software. I build complete online stores, websites and tools: the backend, the interface and the server they run on.",
+    "primaryCta": "Let's talk",
+    "secondaryCta": "See projects",
+    "role": "Software engineer. Founder of VAUL Software.",
+    "proofLabel": "Three products in production"
   },
-  "projectsPreview": {
-    "eyebrow": "Featured Projects",
-    "heading": "Selected Work",
-    "intro": "My own products, client projects, and developer tools. Each shows a different part of my work: defining the problem, building a solution, and putting it in the hands of the people who use it.",
-    "cta": "View all projects",
+  "work": {
+    "heading": "Projects",
+    "allCta": "See all projects"
+  },
+  "skills": {
+    "heading": "What I work on",
+    "intro": "I move across every layer of a product. This is what I do in each one and where I've done it.",
     "items": [
       {
-        "name": "CourtRank",
-        "slug": "courtrank",
-        "type": "Own product · VAUL Software",
-        "description": "Bookings and management for padel clubs, connected to a player app. CourtRank brings club operations and the playing experience together in one product.",
-        "stack": [
-          "TypeScript",
-          "Node.js",
-          "PostgreSQL",
-          "React Native",
-          "Java"
-        ],
-        "stat": null,
-        "cta": "View case study",
-        "url": "https://getcourtrank.com/es/",
-        "image": null,
-        "role": "Product development, backend, and web and mobile integration.",
-        "outcome": "Live website and iOS app published on the App Store."
-      },
-      {
-        "name": "PlayZone VIP",
-        "slug": "playzone-vip",
-        "type": "Client project · VAUL Software",
-        "description": "A website for a sports and entertainment venue. It organizes activities and helps visitors find information and contact the business.",
-        "stack": [
-          "Astro",
-          "TypeScript",
-          "SEO",
-          "Responsive design"
-        ],
-        "stat": null,
-        "cta": "View case study",
-        "url": "https://www.playzonevip.com/",
-        "image": null,
-        "role": "Frontend development, responsive design, and deployment.",
-        "outcome": "Published website presenting activities and making contact easier."
-      },
-      {
-        "name": "MVNEX",
-        "slug": "mvnex",
-        "type": "Personal tool · In development",
-        "description": "A C++ CLI that simplifies project creation and dependency workflows in Maven while keeping projects standard and compatible with its ecosystem.",
-        "stack": [
-          "C++",
-          "Maven",
-          "CLI",
-          "Developer Tool"
-        ],
-        "stat": null,
-        "cta": "View case study",
-        "url": "https://mvnex.sebas3261.com/en/",
-        "image": null,
-        "role": "Command design, C++ implementation, and documentation.",
-        "outcome": "Tool in development, with a public repository and documentation."
-      }
-    ],
-    "roleLabel": "My contribution",
-    "outcomeLabel": "Outcome",
-    "openSite": "Visit site",
-    "company": {
-      "eyebrow": "My company · Founder & developer",
-      "heading": "VAUL Software",
-      "description": "I founded VAUL Software to build proprietary products and software solutions for businesses. CourtRank is one of its products; PlayZone VIP is one of its client projects.",
-      "cta": "Explore VAUL Software"
-    }
-  },
-  "expertise": {
-    "eyebrow": "Expertise",
-    "heading": "What I work with",
-    "intro": "A balanced toolkit for designing product flows, implementing reliable services, shipping interfaces and keeping systems maintainable after the first release.",
-    "categories": [
-      {
         "name": "Backend",
-        "items": [
-          "Java",
-          "Spring Boot",
-          "Node.js",
-          "REST APIs",
-          "PostgreSQL",
-          "Docker"
-        ],
-        "description": "I enjoy building APIs, services and data flows that make products dependable. My backend work is usually shaped around clear boundaries, readable code and architecture that can evolve."
+        "body": "APIs and business rules in TypeScript with Fastify and in Java with Spring Boot, on PostgreSQL. Nariyu's backend has 41 modules, from the catalog to finance."
       },
       {
-        "name": "Frontend",
-        "items": [
-          "React",
-          "Next.js",
-          "Astro",
-          "TypeScript",
-          "Tailwind CSS",
-          "HTML & CSS"
-        ],
-        "description": "I build interfaces that feel direct, responsive and useful. I care about the small details that make a product easier to understand, without losing sight of performance and accessibility."
+        "name": "Web",
+        "body": "Sites and stores with Astro, React and Tailwind CSS. I care that they load fast, work with a keyboard and read well on a phone."
       },
       {
-        "name": "Engineering",
-        "items": [
-          "Hexagonal Architecture",
-          "DDD",
-          "CI/CD",
-          "AWS",
-          "Linux",
-          "Git"
-        ],
-        "description": "I like the engineering layer around the product: deployment, collaboration, maintainability, debugging and the habits that keep a codebase healthy over time."
+        "name": "Apps",
+        "body": "React Native and Expo. Nariyu's panel runs the same code in the browser and on a phone, and signs in with passkeys and Face ID."
+      },
+      {
+        "name": "Infrastructure",
+        "body": "Docker Compose, Cloudflare, encrypted backups and monitoring with Prometheus and Grafana. Also AWS: EC2, RDS, IAM and VPC."
       }
     ]
   },
-  "aboutPreview": {
-    "eyebrow": "About",
-    "heading": "Engineer, product builder, and founder.",
-    "bio": "I’m Sebastian, a software engineer and founder of VAUL Software. I build products like CourtRank and client solutions like PlayZone VIP. My work connects product decisions with backend architecture and the web and mobile interfaces people use.",
-    "bullets": [
-      {
-        "icon": "location",
-        "text": "Based in Colombia"
-      },
-      {
-        "icon": "remote",
-        "text": "Open to remote opportunities"
-      },
-      {
-        "icon": "learning",
-        "text": "Continuous learner"
-      },
-      {
-        "icon": "hobby",
-        "text": "Sports, technology and good coffee"
-      }
-    ],
-    "cta": "More about me"
+  "about": {
+    "heading": "About me",
+    "body": "I study Computer Engineering at Universidad de La Sabana and run VAUL Software, the company where I build my own products and software for businesses. I like to understand a problem well before writing code, and to stay until what I made works in the hands of the people who use it.",
+    "portraitAlt": "Sebastian Sanchez on the Brooklyn Bridge",
+    "cta": "More about me",
+    "companyCta": "Meet VAUL Software",
+    "statement": "I understand the problem well before writing code. And I stay until what I made works in the hands of the people who use it.",
+    "study": "I study Computer Engineering at Universidad de La Sabana."
   },
   "closing": {
-    "eyebrow": "Let's connect",
-    "heading": "Have a project or opportunity in mind?",
-    "description": "I'm always open to discussing new ideas, interesting projects or potential collaborations, especially when the work involves product engineering, backend systems, mobile apps or thoughtful web experiences.",
-    "cta": "Get in touch"
+    "heading": "Have a project in mind?",
+    "description": "Tell me what you need. I'm based in Colombia and work remotely.",
+    "cta": "Other ways to reach me",
+    "email": "hello@sebas3261.com"
+  },
+  "process": {
+    "heading": "How I run a project",
+    "steps": [
+      {
+        "title": "Understand",
+        "body": "I talk to the people who will use the product and write down what has to happen, before choosing technology."
+      },
+      {
+        "title": "Build",
+        "body": "I start with the data model and the business rules. The interface rests on them, not the other way around."
+      },
+      {
+        "title": "Operate",
+        "body": "I deploy, measure and fix what shows up with real use. That is where a project becomes a product."
+      }
+    ]
+  },
+  "company": {
+    "heading": "VAUL Software",
+    "body": "It is the company I do this work with. Nariyu, Sweet Match and PlayZone VIP came out of it.",
+    "cta": "Meet VAUL Software",
+    "services": [
+      {
+        "name": "Online stores",
+        "body": "Catalog, payments, shipping and the panel to run them."
+      },
+      {
+        "name": "Websites",
+        "body": "Fast, easy to find on Google and comfortable on a phone."
+      },
+      {
+        "name": "Custom software",
+        "body": "Panels, apps and internal systems for a business's day to day."
+      }
+    ]
+  },
+  "videos": {
+    "heading": "I also teach",
+    "intro": "I record explanations of algorithms and programming, with the code to practice on the same page.",
+    "cta": "See all videos"
   }
 }

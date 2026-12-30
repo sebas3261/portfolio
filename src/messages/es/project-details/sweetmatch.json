@@ -1,0 +1,139 @@
+{
+  "title": "Sweet Match | Sebastian Sanchez",
+  "description": "Caso de estudio de Sweet Match: la tienda en línea de una repostería artesanal de Cajicá, con pagos por Mercado Pago, entregas programadas y un panel para pedidos, recetas, costos e inventario.",
+  "ogTitle": "Sweet Match | Sebastian Sanchez",
+  "ogDescription": "Tienda en Astro sobre Cloudflare Workers, pagos con Mercado Pago y un panel para costear recetas y manejar pedidos.",
+  "ogImageAlt": "Sweet Match — Caso de estudio",
+  "back": "Proyectos",
+  "name": "Sweet Match",
+  "headline": "La tienda en línea de una repostería artesanal de Cajicá, y el panel con el que calcula sus costos y atiende sus pedidos.",
+  "summary": "Sweet Match prepara brownies, muffins, cupcakes y postres por encargo y los entrega en Cajicá y Chía. La tienda deja elegir presentación y sabores, cobra con Mercado Pago y programa la entrega. Detrás, un panel le dice a la repostería qué hay que preparar hoy, cuánto cuesta cada receta y qué insumos se están acabando.",
+  "meta": [
+    {
+      "label": "Mi parte",
+      "value": "Tienda, panel de administración, pagos y backend"
+    },
+    {
+      "label": "Estado",
+      "value": "En producción"
+    },
+    {
+      "label": "Año",
+      "value": "2026"
+    }
+  ],
+  "links": [
+    {
+      "label": "Visitar sweetmatchbakery.com",
+      "url": "https://sweetmatchbakery.com/"
+    }
+  ],
+  "stack": [
+    "Astro",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Supabase",
+    "PostgreSQL",
+    "Mercado Pago",
+    "Cloudflare Workers",
+    "Fastify",
+    "Prisma",
+    "Expo"
+  ],
+  "overviewLabel": "Resumen",
+  "stackLabel": "Con qué está hecho",
+  "gallery": [
+    {
+      "src": "/images/projects/sweetmatch-desktop-product.webp",
+      "width": 2000,
+      "height": 1250,
+      "alt": "Página de producto de Sweet Match con las presentaciones de los muffins y sus precios",
+      "caption": "Cada producto se arma eligiendo presentación, sabor y extras."
+    },
+    {
+      "src": "/images/projects/sweetmatch-desktop-catalog.webp",
+      "width": 2000,
+      "height": 1250,
+      "alt": "Catálogo de postres de Sweet Match",
+      "caption": "El catálogo, con los productos y categorías que la repostería maneja desde el panel."
+    }
+  ],
+  "problem": {
+    "title": "Qué había que resolver",
+    "body": "Una repostería que trabaja por encargo no vende productos de estante. Cada pedido se prepara, tiene una fecha de entrega y un precio que depende de la presentación y de los extras. Y para saber si ese precio deja ganancia hay que conocer el costo de la receta.",
+    "points": [
+      "Que el cliente arme su pedido, pague en línea y escoja cuándo recibirlo.",
+      "Que el precio cobrado sea siempre el correcto, aunque alguien manipule el navegador.",
+      "Que la repostería sepa cuánto le cuesta cada preparación antes de ponerle precio."
+    ]
+  },
+  "role": {
+    "title": "Mi parte",
+    "body": "Construí la tienda, el panel de administración y la integración de pagos, y estoy llevando los datos a un backend propio.",
+    "items": [
+      "Tienda",
+      "Panel de administración",
+      "Pagos",
+      "Modelo de datos",
+      "Despliegue"
+    ]
+  },
+  "sections": [
+    {
+      "title": "La tienda",
+      "body": "Está hecha en Astro con componentes de React solo donde hay interacción, y corre en Cloudflare Workers. Es la segunda versión: la primera era una aplicación de una sola página y la rehice para que cargara más rápido y Google pudiera leer cada producto.",
+      "points": [
+        "Productos con presentaciones, sabores y extras, algunos obligatorios.",
+        "Carrito que se conserva entre visitas y compra como invitado o con cuenta.",
+        "Entrega en Cajicá y Chía, con ventanas de horario y cuatro horas mínimas de preparación.",
+        "Recibo por correo con un enlace privado para seguir el pedido.",
+        "Formulario para cotizar pedidos a la medida."
+      ]
+    },
+    {
+      "title": "Los pagos",
+      "body": "El cobro se hace con Mercado Pago. Los datos de la tarjeta se escriben en campos que pertenecen a Mercado Pago, así que nunca pasan por la tienda ni se guardan en ella.",
+      "points": [
+        "El total se recalcula en el servidor antes de cobrar, y otra vez en la función que crea el pago. Un precio alterado en el navegador se rechaza.",
+        "Cada intento de pago se reserva en la base de datos con una clave única. Si el cliente envía dos veces, se cobra una sola.",
+        "Cuando la respuesta del proveedor es incierta, el intento queda bloqueado hasta consultar el estado real.",
+        "El estado del pedido se lee del backend. Lo que diga la dirección de la página no confirma ningún pago."
+      ]
+    },
+    {
+      "title": "El panel",
+      "body": "La repostería administra todo desde un panel separado de la tienda, al que solo entran las cuentas de administración.",
+      "points": [
+        "Pedidos con filtros por estado y las entregas del día.",
+        "Productos con su receta: el panel suma el costo de los ingredientes y sugiere un precio según el margen y la comisión de Mercado Pago.",
+        "Inventario de insumos con alerta cuando alguno baja del mínimo.",
+        "Compras de materiales que, al marcarse como recibidas, suman al inventario.",
+        "Mensajes de contacto y cotizaciones."
+      ]
+    },
+    {
+      "title": "Un catálogo que aguanta caídas",
+      "body": "La vitrina guarda una copia de los datos públicos durante 60 segundos. Si la base de datos deja de responder, la tienda sigue mostrando la última copia válida hasta por 15 minutos. Al comprar no se usa ninguna copia: precios, existencias y condiciones de entrega se consultan en el momento.",
+      "points": [
+        "Un cambio hecho en el panel aparece en la tienda en un minuto como máximo.",
+        "Sesiones, pedidos y pagos nunca entran en esa copia."
+      ]
+    },
+    {
+      "title": "El paso a un backend propio",
+      "body": "La tienda nació sobre Supabase. Ahora estoy llevando la base de datos, las cuentas y los archivos a un backend propio con Fastify, Prisma y PostgreSQL, sobre la misma infraestructura de Nariyu.",
+      "points": [
+        "Las reglas de acceso por fila y las funciones de la base de datos se conservan tal como estaban.",
+        "Las contraseñas usan el mismo formato, así que cada cliente entra con la que ya tiene.",
+        "Las respuestas mantienen la misma forma, para que la tienda y el panel cambien lo menos posible.",
+        "Una app de administración para el teléfono, hecha con Expo, comparte base con el panel de Nariyu."
+      ]
+    }
+  ],
+  "highlights": [],
+  "next": {
+    "title": "Lo que sigue",
+    "body": "Terminar la migración al backend propio y publicar la app de administración para el teléfono."
+  }
+}

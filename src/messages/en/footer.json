@@ -1,11 +1,9 @@
 {
-  "brandHomeLabel": "Sebastian Sanchez — Home",
-  "logoAlt": "Sebastian Sanchez logo",
-  "tagline": "Software Engineer building product-minded systems.",
+  "brandHomeLabel": "Sebastian Sanchez, go to home",
   "contactEmail": "hello@sebas3261.com",
   "navigationLabel": "Footer navigation",
-  "navigationTitle": "Navigation",
-  "elsewhereTitle": "Elsewhere",
+  "elsewhereLabel": "Social",
+  "linksPage": "My links",
   "copyright": "All rights reserved.",
-  "location": "Based in Colombia · Available remotely"
+  "location": "Made in Colombia."
 }

@@ -4,9 +4,6 @@ import en from "../../messages/en/projects.json";
 import es from "../../messages/es/projects.json";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import NavBar from "../../components/NavBar.astro";
-import ProjectVisual from "../../components/ProjectVisual.astro";
-import homeEn from "../../messages/en/index.json";
-import homeEs from "../../messages/es/index.json";
 
 export function getStaticPaths() {
   return [{ params: { lang: "en" } }, { params: { lang: "es" } }];
@@ -14,85 +11,112 @@ export function getStaticPaths() {
 
 const lang = Astro.params.lang === "es" ? "es" : "en";
 const messages = lang === "es" ? es : en;
-const home = (lang === "es" ? homeEs : homeEn).projectsPreview;
-const projects = [
-  { ...home.items[0], description: messages.featured.description, stack: messages.featured.stack, status: lang === "es" ? "En producción · iOS publicado" : "Live · iOS published", githubUrl: undefined },
-  ...messages.projects.items.map(project => ({ ...home.items.find(item => item.slug === project.slug)!, ...project, githubUrl: "githubUrl" in project ? project.githubUrl : undefined })),
-];
-const logos: Record<string, string> = {
-  courtrank: "/images/courtrank.png",
-  "playzone-vip": "/images/projects/playzone-logo.webp",
-  mvnex: "/images/projects/mvnex-logo.svg",
+const isEs = lang === "es";
+
+// Real captures of each live site. MVNEX is a command-line tool, so it gets a terminal where the others have a phone.
+const media: Record<string, { desktop: string; phone?: string; frame?: string }> = {
+  nariyu: { desktop: "/images/projects/nariyu-desktop-home.webp", phone: "/images/projects/nariyu-mobile-product.webp", frame: "#2a201c" },
+  sweetmatch: { desktop: "/images/projects/sweetmatch-desktop-home.webp", phone: "/images/projects/sweetmatch-mobile-product.webp", frame: "#2b1512" },
+  "playzone-vip": { desktop: "/images/projects/playzone-desktop-home.webp", phone: "/images/projects/playzone-mobile-home.webp", frame: "#16181a" },
+  mvnex: { desktop: "/images/projects/mvnex-desktop-home.webp" },
 };
+// How each world arrives. The first is always the card that sits on the intro screen.
+const enters: Record<string, string> = { nariyu: "card", sweetmatch: "iris", "playzone-vip": "sweep", mvnex: "line" };
+const count = messages.items.length;
 ---
 
-<BaseLayout lang={lang} messages={messages}>
+<BaseLayout lang={lang} messages={messages} reveal={false}>
   <NavBar lang={lang} />
 
-  <main class="min-h-screen bg-white px-6 pt-28 pb-20 text-zinc-950 dark:bg-zinc-950 dark:text-white sm:pt-36">
-    <div class="mx-auto max-w-7xl">
-      <header class="border-b border-zinc-200 pb-8 dark:border-zinc-800">
-        <div class="flex flex-wrap items-end justify-between gap-5">
-          <div>
-            <p class="text-xs font-semibold uppercase tracking-[0.24em] text-indigo-500 dark:text-indigo-300">{messages.eyebrow}</p>
-            <h1 class="mt-3 text-4xl font-semibold tracking-tight sm:text-6xl">{messages.heading}</h1>
-          </div>
-          <p class="text-sm text-zinc-500 dark:text-zinc-400">{messages.catalogLabel}</p>
-        </div>
-        <p class="mt-5 max-w-2xl text-base leading-7 text-zinc-500 dark:text-zinc-400">{messages.intro}</p>
-        <div class="mt-8 grid gap-6 sm:grid-cols-3">
-          {messages.stats.map((stat, index) => (
-            <div class:list={["border-t pt-4", ["border-sky-400/60", "border-indigo-400/60", "border-emerald-400/60"][index]]}>
-              <p class="text-xl font-semibold tracking-tight">{stat.value}</p>
-              <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{stat.label}</p>
-            </div>
+  <main class="bg-page text-ink">
+    {/* A journey in depth: each project is a window, and scrolling flies the camera through it into its world. */}
+    <div class="portals" style={`--count:${count}`} data-portals>
+      <div class="portal-stage">
+        <header class="portal-intro wrap" data-portal-intro>
+          <h1 class="portal-title">{messages.heading}</h1>
+          <p class="t-lead portal-lede">{messages.intro}</p>
+        </header>
+
+        {messages.items.map((project, index) => {
+          const item = media[project.slug];
+          return (
+            <article id={project.slug} class={`portal tile-${project.slug}`} data-enter={index === 0 ? "card" : (enters[project.slug] ?? "card")} data-portal>
+              <div class="portal-inner" data-portal-inner>
+                <h2 class="portal-name wrap"><span style={`view-transition-name: name-${project.slug}`}>{project.name}</span></h2>
+                <div class="portal-view wrap">
+                  <div class="portal-shot">
+                    <div class="portal-frame" style={`view-transition-name: shot-${project.slug}`}>
+                      <img
+                        src={item.desktop}
+                        width="2000"
+                        height="1250"
+                        alt={isEs ? `Página de inicio de ${project.name}` : `${project.name} home page`}
+                        loading={index === 0 ? "eager" : "lazy"}
+                        decoding="async"
+                      />
+                    </div>
+                    {item.phone ? (
+                      <img
+                        class="portal-phone"
+                        style={`--frame:${item.frame}`}
+                        src={item.phone}
+                        width="780"
+                        height="1688"
+                        alt={isEs ? `${project.name} en un teléfono` : `${project.name} on a phone`}
+                        loading={index === 0 ? "eager" : "lazy"}
+                        decoding="async"
+                      />
+                    ) : (
+                      <div class="terminal portal-term" role="img" aria-label={isEs ? "Terminal con tres comandos de mvnex" : "Terminal with three mvnex commands"} data-portal-term>
+                        <pre aria-hidden="true"><code><span class="terminal-line" style="--line:0"><span class="terminal-prompt">$</span> mvnex init my-app</span><span class="terminal-line" style="--line:1"><span class="terminal-prompt">$</span> mvnex add lombok</span><span class="terminal-line" style="--line:2"><span class="terminal-prompt">$</span> mvn package</span></code></pre>
+                      </div>
+                    )}
+                  </div>
+                </div>
+                <div class="portal-foot wrap cols">
+                  <div>
+                    <p class="t-small portal-dim">{project.kind}</p>
+                    <p class="portal-tagline">{project.tagline}</p>
+                  </div>
+                  <dl class="portal-facts t-small">
+                    <div>
+                      <dt class="portal-dim">{messages.roleLabel}</dt>
+                      <dd>{project.role}</dd>
+                    </div>
+                    <div>
+                      <dt class="portal-dim">{messages.statusLabel}</dt>
+                      <dd>{project.status}</dd>
+                    </div>
+                  </dl>
+                  <div class="portal-go">
+                    <p class="t-small portal-stack"><span class="portal-dim">{messages.stackLabel}</span> {project.stack}</p>
+                    <p class="scene-actions">
+                      <a href={`/${lang}/projects/${project.slug}/`} class="scene-btn">{messages.caseStudyCta}</a>
+                      <a href={project.url} class="text-link t-small" target="_blank" rel="noopener noreferrer" aria-label={`${messages.openCta} ${project.urlLabel}`}>{project.urlLabel}</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+
+        <nav class="portal-nav" aria-label={messages.heading}>
+          {messages.items.map((project, index) => (
+            <a href={`#${project.slug}`} aria-label={project.name} data-portal-link={index}></a>
           ))}
-        </div>
-      </header>
-      <section id="gallery" aria-label={messages.eyebrow} class="scroll-mt-20 mt-10 space-y-12">
-        {projects.map(project => (
-          <article class="grid gap-7 border-b border-zinc-200 pb-12 dark:border-zinc-800 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:items-start lg:gap-12">
-            <a href={`/${lang}/projects/${project.slug}/`} class="block rounded-2xl transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-indigo-400" aria-label={`${messages.caseStudyCta}: ${project.name}`}>
-              <ProjectVisual slug={project.slug} name={project.name} lang={lang} compact={true} />
-            </a>
-            <div class="flex flex-col">
-            <div class="flex items-center gap-3">
-              <img src={logos[project.slug]} alt="" width="40" height="40" class:list={["size-10 rounded-lg object-contain", project.slug === "mvnex" && "bg-zinc-950 p-1.5"]} />
-              <h2 class="text-2xl font-semibold tracking-tight"><a href={`/${lang}/projects/${project.slug}/`} class="hover:text-indigo-500 dark:hover:text-indigo-300">{project.name}</a></h2>
-            </div>
-            <p class="mt-3 w-fit rounded-full bg-zinc-100 px-2.5 py-1 text-[11px] text-zinc-600 dark:bg-zinc-900 dark:text-zinc-300">{project.status}</p>
-            <p class="mt-3 text-[10px] font-semibold uppercase tracking-[0.15em] text-zinc-400">{project.type}</p>
-            <p class="mt-3 text-sm leading-6 text-zinc-600 dark:text-zinc-400">{project.description}</p>
-            <div class="mt-4 flex flex-wrap gap-2">
-              {project.stack.map(tech => <span class="rounded-full border border-zinc-200 px-2.5 py-1 text-[11px] text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">{tech}</span>)}
-            </div>
-            <dl class="mt-5 space-y-3 border-t border-zinc-200 pt-4 text-sm leading-6 dark:border-zinc-800">
-              <div><dt class="font-medium">{home.roleLabel}</dt><dd class="text-zinc-500 dark:text-zinc-400">{project.role}</dd></div>
-              <div><dt class="font-medium">{home.outcomeLabel}</dt><dd class="text-zinc-500 dark:text-zinc-400">{project.outcome}</dd></div>
-            </dl>
-            {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" class="mt-4 text-xs font-medium text-zinc-500 hover:text-indigo-500">GitHub ↗</a>}
-            <div class="mt-auto flex items-center justify-between gap-4 pt-6">
-              <a href={`/${lang}/projects/${project.slug}/`} class="text-sm font-semibold hover:text-indigo-500 dark:hover:text-indigo-300">{messages.caseStudyCta} <span aria-hidden="true">→</span></a>
-              <a href={project.url} target="_blank" rel="noopener noreferrer" class="text-xs text-zinc-500 hover:text-zinc-950 dark:hover:text-white">{messages.openCta} <span aria-hidden="true">↗</span></a>
-            </div>
-            </div>
-          </article>
-        ))}
-      </section>
-      <section class="mt-16 rounded-2xl border border-indigo-200 bg-indigo-50/50 p-6 dark:border-indigo-400/15 dark:bg-indigo-400/5 sm:p-8" aria-labelledby="engineering-heading">
-        <div class="flex flex-wrap items-center gap-4">
-          <img src="/images/courtrank.png" alt="" width="40" height="40" class="size-10 object-contain" />
-          <h2 id="engineering-heading" class="text-xl font-semibold tracking-tight sm:text-2xl">{messages.engineeringHeading}</h2>
-        </div>
-        <div class="mt-6 grid gap-6 md:grid-cols-3">
-          {messages.featured.highlights.map((highlight, index) => <div class="border-t border-indigo-200 pt-4 dark:border-indigo-400/20"><span class="text-xs font-semibold text-indigo-500 dark:text-indigo-300">0{index + 1}</span><p class="mt-2 text-sm leading-7 text-zinc-600 dark:text-zinc-400">{highlight}</p></div>)}
-        </div>
-        <a href={`/${lang}/projects/courtrank/`} class="mt-6 inline-flex items-center gap-2 text-sm font-semibold">{messages.caseStudyCta}<span aria-hidden="true">→</span></a>
-      </section>
-      <section class="mt-14 flex flex-col justify-between gap-6 border-t border-zinc-200 pt-8 dark:border-zinc-800 sm:flex-row sm:items-center">
-        <div><h2 class="text-xl font-semibold">{messages.caseStudies.title}</h2><p class="mt-2 max-w-2xl text-sm leading-6 text-zinc-500 dark:text-zinc-400">{messages.caseStudies.body}</p></div>
-        <a href={`/${lang}/contact/`} class="shrink-0 text-sm font-semibold">{messages.caseStudies.cta} →</a>
-      </section>
+        </nav>
+      </div>
     </div>
+
+    <section class="part wrap pt-20 sm:pt-28" aria-labelledby="projects-closing">
+      <div class="cols" data-reveal>
+        <h2 id="projects-closing" class="part-heading">{messages.closing.title}</h2>
+        <div class="cols-wide">
+          <p class="t-statement">{messages.closing.body}</p>
+          <a href={`/${lang}/contact/`} class="btn mt-8">{messages.closing.cta}</a>
+        </div>
+      </div>
+    </section>
   </main>
 </BaseLayout>

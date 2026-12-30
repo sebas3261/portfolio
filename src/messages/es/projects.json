@@ -1,94 +1,90 @@
 {
   "title": "Proyectos | Sebastian Sanchez",
-  "description": "Una selección de proyectos de software de Sebastian Sanchez en sistemas backend, aplicaciones web y productos móviles.",
+  "description": "Proyectos de Sebastian Sanchez: Nariyu y Sweet Match, dos tiendas en línea completas; PlayZone VIP, un sitio para un cliente; y MVNEX, una CLI en C++ para Maven.",
   "ogTitle": "Proyectos | Sebastian Sanchez",
-  "ogDescription": "Proyectos de software en sistemas backend, aplicaciones web y productos móviles.",
+  "ogDescription": "Nariyu, Sweet Match, PlayZone VIP y MVNEX: dos tiendas en línea, un sitio para un cliente y una herramienta de terminal.",
   "ogImageAlt": "Sebastian Sanchez — Proyectos",
-  "eyebrow": "Proyectos",
-  "heading": "Productos y proyectos.",
-  "intro": "Explora mis productos, trabajos para clientes y herramientas de desarrollo. Cada caso de estudio cuenta el contexto, mi aporte y las decisiones detrás del proyecto.",
-  "stats": [
+  "heading": "Proyectos",
+  "intro": "Dos tiendas en línea, un sitio para un cliente y una herramienta de terminal. En cada caso cuento qué había que resolver, qué construí y cómo lo decidí.",
+  "caseStudyCta": "Ver caso de estudio",
+  "openCta": "Visitar",
+  "roleLabel": "Mi parte",
+  "statusLabel": "Estado",
+  "stackLabel": "Con qué",
+  "items": [
     {
-      "value": "App Store",
-      "label": "iOS publicada"
+      "slug": "nariyu",
+      "name": "Nariyu",
+      "kind": "Tienda en línea",
+      "tagline": "Una tienda de skincare coreano en Colombia, construida completa.",
+      "description": "La tienda que ve el cliente, el backend que la sostiene, los pagos con Wompi, los envíos con Envia y el panel con el que el equipo la opera desde el computador o el teléfono.",
+      "role": "Diseño del sistema, backend, tienda, panel e infraestructura.",
+      "status": "En producción en nariyu.com",
+      "stack": "TypeScript, Fastify, Prisma, PostgreSQL, Astro, Expo, Cloudflare Workers, Docker",
+      "url": "https://nariyu.com/",
+      "urlLabel": "nariyu.com",
+      "facts": [
+        "41 módulos en el backend",
+        "Pagos con Wompi, envíos con Envia",
+        "Panel en web y teléfono"
+      ]
     },
     {
-      "value": "2024",
-      "label": "Construyendo producto"
+      "slug": "sweetmatch",
+      "name": "Sweet Match",
+      "kind": "Tienda en línea",
+      "tagline": "La tienda de una repostería artesanal de Cajicá, con su panel de costos y pedidos.",
+      "description": "Los clientes eligen presentación y sabores, pagan con Mercado Pago y programan la entrega. La repostería maneja desde el panel sus pedidos, sus recetas, el costo de cada preparación y el inventario de insumos.",
+      "role": "Tienda, panel de administración, pagos y backend.",
+      "status": "En producción en sweetmatchbakery.com",
+      "stack": "Astro, React, TypeScript, Supabase, PostgreSQL, Mercado Pago, Cloudflare Workers",
+      "url": "https://sweetmatchbakery.com/",
+      "urlLabel": "sweetmatchbakery.com",
+      "facts": [
+        "Pagos con Mercado Pago",
+        "Costeo de recetas e inventario",
+        "Entregas en Cajicá y Chía"
+      ]
     },
     {
-      "value": "Full-stack",
-      "label": "Backend, web y mobile"
+      "slug": "playzone-vip",
+      "name": "PlayZone VIP",
+      "kind": "Sitio para un cliente",
+      "tagline": "El sitio de un centro de deportes y entretenimiento.",
+      "description": "Reúne las actividades del lugar en una sola página, se lee bien en el teléfono y deja a un toque el contacto con el negocio.",
+      "role": "Desarrollo del sitio, adaptación a móvil y despliegue.",
+      "status": "En producción",
+      "stack": "Astro, TypeScript, HTML y CSS",
+      "url": "https://www.playzonevip.com/",
+      "urlLabel": "playzonevip.com",
+      "facts": [
+        "Cuatro actividades en una página",
+        "Diseñado primero para el teléfono",
+        "Hecho con Astro"
+      ]
+    },
+    {
+      "slug": "mvnex",
+      "name": "MVNEX",
+      "kind": "Herramienta de código abierto",
+      "tagline": "Comandos cortos para trabajar con Maven.",
+      "description": "Una CLI escrita en C++ que crea proyectos y agrega dependencias con comandos fáciles de recordar. El resultado sigue siendo un proyecto Maven estándar.",
+      "role": "Diseño de los comandos, implementación en C++ y documentación.",
+      "status": "En desarrollo",
+      "stack": "C++, Maven",
+      "url": "https://mvnex.sebas3261.com/es/",
+      "urlLabel": "mvnex.sebas3261.com",
+      "githubUrl": "https://github.com/sebas3261/mvnex",
+      "facts": [
+        "Escrita en C++",
+        "Crea proyectos y agrega dependencias",
+        "El resultado sigue siendo Maven estándar"
+      ]
     }
   ],
-  "caseStudyCta": "Ver caso de estudio",
-  "featured": {
-    "label": "Proyecto principal",
-    "name": "CourtRank",
-    "slug": "courtrank",
-    "type": "Producto propio · VAUL Software",
-    "description": "Plataforma para clubes de pádel con producto web en producción y aplicación iOS publicada en App Store. La versión actual corre sobre una base full-stack en TypeScript, mientras trabajo en migrar el backend a Java para fortalecer arquitectura, dominio y escalabilidad.",
-    "stack": [
-      "TypeScript",
-      "Node.js",
-      "PostgreSQL",
-      "React Native",
-      "Expo",
-      "Next.js",
-      "Java"
-    ],
-    "links": [
-      {
-        "label": "Ver web",
-        "url": "https://getcourtrank.com/es/"
-      }
-    ],
-    "highlights": [
-      "Backend actual en TypeScript con APIs REST, dominio relacional y migración a Java en progreso.",
-      "Aplicación móvil en React Native/Expo integrada con servicios backend.",
-      "Ciclo completo: análisis, diseño de sistema, implementación, despliegue, debugging e iteración."
-    ]
-  },
-  "projects": {
-    "label": "Otros proyectos",
-    "items": [
-      {
-        "name": "PlayZone VIP",
-        "slug": "playzone-vip",
-        "type": "Proyecto para cliente · VAUL Software",
-        "description": "Aplicación web para un cliente, construida y desplegada con enfoque en responsive design, rendimiento y una base mantenible para producción.",
-        "stack": [
-          "Astro",
-          "TypeScript",
-          "HTML",
-          "CSS"
-        ],
-        "status": "Producción",
-        "url": "https://www.playzonevip.com/"
-      },
-      {
-        "name": "MVNEX",
-        "slug": "mvnex",
-        "type": "Sistemas / C++",
-        "description": "CLI que busca darle a Maven una experiencia más cercana a npm: comandos más memorables, flujos más cortos y menos fricción para trabajar con proyectos Java.",
-        "stack": [
-          "C++",
-          "Maven",
-          "CLI",
-          "Developer Tool"
-        ],
-        "status": "En desarrollo",
-        "url": "https://mvnex.sebas3261.com",
-        "githubUrl": "https://github.com/sebas3261/mvnex"
-      }
-    ]
-  },
-  "caseStudies": {
-    "title": "Casos de estudio iniciales listos.",
-    "body": "Cada proyecto ya tiene una página propia con contexto, stack, decisiones y aprendizajes. Iré profundizando esos writeups a medida que los proyectos evolucionen.",
-    "cta": "Hablemos"
-  },
-  "openCta": "Visitar sitio",
-  "catalogLabel": "3 proyectos · Web, móvil y herramientas",
-  "engineeringHeading": "La ingeniería detrás de CourtRank"
+  "closing": {
+    "title": "¿Quieres ver algo con más detalle?",
+    "body": "Puedo mostrarte el código, la arquitectura o cómo funciona cualquiera de estos proyectos por dentro.",
+    "cta": "Escríbeme"
+  }
 }

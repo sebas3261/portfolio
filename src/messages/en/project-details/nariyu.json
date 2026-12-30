@@ -1,0 +1,318 @@
+{
+  "title": "Nariyu | Sebastian Sanchez",
+  "description": "Nariyu case study: a Korean skincare online store in Colombia with its own backend, payments with Wompi, shipping with Envia, an operations panel and a connector for Claude.",
+  "ogTitle": "Nariyu | Sebastian Sanchez",
+  "ogDescription": "A complete online store: storefront in Astro, backend in Fastify and PostgreSQL, panel in Expo and its own infrastructure.",
+  "ogImageAlt": "Nariyu — Case study",
+  "back": "Projects",
+  "name": "Nariyu",
+  "headline": "A Korean skincare store in Colombia, built whole: what the customer sees and everything that makes it work.",
+  "summary": "Nariyu sells Korean skincare and ships across Colombia. It doesn't run on a store platform: the storefront, the backend, the team's panel and the infrastructure are its own software. That lets the catalog, prices, inventory, orders and finances live in one system, with the business rules written once.",
+  "meta": [
+    {
+      "label": "My part",
+      "value": "System design, backend, storefront, panel and infrastructure"
+    },
+    {
+      "label": "Status",
+      "value": "Live"
+    },
+    {
+      "label": "Year",
+      "value": "2026"
+    }
+  ],
+  "links": [
+    {
+      "label": "Visit nariyu.com",
+      "url": "https://nariyu.com/"
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "Fastify",
+    "Prisma",
+    "PostgreSQL",
+    "Astro",
+    "Tailwind CSS",
+    "Expo",
+    "React Native",
+    "Cloudflare Workers",
+    "Docker Compose",
+    "Prometheus",
+    "Grafana"
+  ],
+  "overviewLabel": "Overview",
+  "stackLabel": "Built with",
+  "gallery": [
+    {
+      "src": "/images/projects/nariyu-desktop-product.webp",
+      "width": 2000,
+      "height": 1250,
+      "alt": "Nariyu product page on desktop, with gallery, price and buy button",
+      "caption": "The product page, with its gallery and the dispatch promise."
+    },
+    {
+      "src": "/images/projects/nariyu-desktop-catalog.webp",
+      "width": 2000,
+      "height": 1250,
+      "alt": "Nariyu skincare catalog with product categories",
+      "caption": "The catalog, organized by the steps of a routine."
+    },
+    {
+      "src": "/images/projects/nariyu-desktop-rutinas.webp",
+      "width": 2000,
+      "height": 1250,
+      "alt": "Nariyu routines page",
+      "caption": "Routines by skin type and time of day."
+    },
+    {
+      "src": "/images/projects/nariyu-desktop-buscar.webp",
+      "width": 2000,
+      "height": 1250,
+      "alt": "Search results for “serum” on Nariyu",
+      "caption": "Search answers with products, brands and categories."
+    },
+    {
+      "src": "/images/projects/nariyu-desktop-combos.webp",
+      "width": 2000,
+      "height": 1250,
+      "alt": "Nariyu combos page",
+      "caption": "Ready-made combos and ones the customer builds."
+    },
+    {
+      "src": "/images/projects/nariyu-desktop-seguimiento.webp",
+      "width": 2000,
+      "height": 1250,
+      "alt": "Nariyu order tracking page",
+      "caption": "Order tracking without signing in."
+    }
+  ],
+  "problem": {
+    "title": "What had to be solved",
+    "body": "An online store is much more than a catalog with a pay button. Behind it there is stock that runs out, products brought in on request, suppliers, prices that have to cover taxes and shipping, returns, support and accounting. The goal was for all of that to work together from the first order.",
+    "points": [
+      "Customers can buy without creating an account and always know where their order is.",
+      "The team runs the whole store from one panel, including from a phone.",
+      "A change made by mistake can be traced: who made it, when and on what."
+    ]
+  },
+  "role": {
+    "title": "My part",
+    "body": "I designed the system and wrote most of it: the data model, the backend, the storefront, the panel, the infrastructure it runs on and the deployment process.",
+    "items": [
+      "Data model",
+      "API and business rules",
+      "Storefront",
+      "Operations panel",
+      "Infrastructure",
+      "Deployment and monitoring"
+    ]
+  },
+  "sections": [
+    {
+      "title": "The storefront",
+      "body": "It is built with Astro and runs on Cloudflare Workers. Pages arrive already rendered from the server and are cached close to the customer, so they load fast even on a slow connection.",
+      "points": [
+        "Catalog with filters, search, brands, bundles and step-by-step routines.",
+        "Guest checkout, with payments processed by Wompi.",
+        "Shipping is quoted with Envia for the customer's exact address.",
+        "Account, favorites, order tracking and returns.",
+        "Support with live chat, a contact form and formal complaints, no account needed."
+      ]
+    },
+    {
+      "title": "The backend",
+      "body": "It is a TypeScript API with Fastify, Prisma and PostgreSQL, split into 41 modules: catalog, cart, checkout, payments, shipping, inventory, suppliers, pricing, finance, returns and support, among others. Slow jobs such as emails and syncs run in separate processes so they don't hold up responses.",
+      "points": [
+        "Every important change carries an operation ID, so a retry never applies it twice.",
+        "Records have a revision number: if two people edit the same thing, the second one finds out instead of overwriting the first.",
+        "A price calculator shows where each peso goes: cost, shipping, taxes and margin.",
+        "An audit trail of who changed what in the panel.",
+        "Metrics for the API and background processes in Prometheus and Grafana."
+      ]
+    },
+    {
+      "title": "The panel",
+      "body": "The team runs the store from an app built with Expo and React Native. The same code works in the browser and on a phone. Signing in and confirming sensitive actions uses passkeys; on the phone, Face ID.",
+      "points": [
+        "Orders, inventory, supplier purchases and returns.",
+        "Catalog with photos, bundles, promotions and discount codes.",
+        "Finance, pricing and VAT rules.",
+        "Support: cases and chat with customers, with notifications for the team.",
+        "Per-module permissions and invitations to add people to the team."
+      ]
+    },
+    {
+      "title": "A connector for Claude",
+      "body": "The backend includes an MCP server that lets the team query the store from Claude: orders, stock, sales and profitability. Each person connects with their own account through OAuth, and Claude can only read what that person's role can read.",
+      "points": [
+        "Read-only by default. Changes are allowed only while the person opens a short window: 30 minutes, an hour or until midnight.",
+        "No change made from Claude spends money or moves the books.",
+        "There is an hourly cap on changes, and every query is logged with the person who made it.",
+        "Customer emails, phone numbers and addresses arrive masked."
+      ]
+    },
+    {
+      "title": "The infrastructure",
+      "body": "The backend runs on its own server with Docker Compose. It has no ports open to the internet: traffic comes in through a Cloudflare tunnel. The server can be rebuilt from scratch with the repository and two commands.",
+      "points": [
+        "Secrets live in Infisical, behind Cloudflare Access, and deployments read them from there.",
+        "A daily encrypted copy of the database in Cloudflare R2.",
+        "A staging environment that is a copy of production, with its own addresses.",
+        "The app and the infrastructure deploy separately, so updating the store never takes down the tunnel or the secrets manager."
+      ]
+    },
+    {
+      "title": "The hard parts",
+      "body": "The most interesting problems showed up when the system met real data and everyday use.",
+      "points": [
+        "Addresses: the carrier writes “Bogotá DC” where the store writes “Bogotá D.C.”, and files some municipalities only under their rural districts. Names had to be compared without periods or accents and, when that fails, resolved by postal code.",
+        "Sessions: two tabs renewing the session at the same time could sign the customer out. Renewal now tolerates that race.",
+        "Caching: a missing panel file was answered with the home page and kept for a year. It is now a 404 that nobody caches.",
+        "On-request products: the store only offers them if a supplier confirmed availability recently, and says clearly how long they take."
+      ]
+    }
+  ],
+  "highlights": [],
+  "next": {
+    "title": "What's next",
+    "body": "Opening the customer club programs, which are already built and switch on one by one from the panel, and adding products to Google Shopping as suppliers confirm availability."
+  },
+  "numbers": {
+    "title": "In numbers",
+    "note": "Counted in the repository.",
+    "items": [
+      {
+        "value": 41,
+        "label": "backend modules"
+      },
+      {
+        "value": 562,
+        "label": "models in the database"
+      },
+      {
+        "value": 70,
+        "label": "pages in the store"
+      },
+      {
+        "value": 133,
+        "label": "test files"
+      },
+      {
+        "value": 150,
+        "label": "technical documents"
+      }
+    ]
+  },
+  "system": {
+    "title": "How it fits together",
+    "body": "Three applications talk to a single API. Nothing on the server is exposed to the internet: everything comes in through Cloudflare.",
+    "layers": [
+      {
+        "label": "Who uses it",
+        "items": [
+          {
+            "name": "Store",
+            "note": "Astro on Cloudflare Workers"
+          },
+          {
+            "name": "Team panel",
+            "note": "Expo: browser and phone"
+          },
+          {
+            "name": "Claude",
+            "note": "MCP connector with OAuth"
+          }
+        ]
+      },
+      {
+        "label": "The way in",
+        "items": [
+          {
+            "name": "Cloudflare",
+            "note": "Cache, tunnel and access"
+          }
+        ]
+      },
+      {
+        "label": "Own server",
+        "items": [
+          {
+            "name": "API",
+            "note": "Fastify and Prisma, 41 modules"
+          },
+          {
+            "name": "Background workers",
+            "note": "Emails and syncs"
+          },
+          {
+            "name": "PostgreSQL",
+            "note": "A single database"
+          }
+        ]
+      },
+      {
+        "label": "External services",
+        "items": [
+          {
+            "name": "Wompi",
+            "note": "Payments"
+          },
+          {
+            "name": "Envia",
+            "note": "Quotes and labels"
+          },
+          {
+            "name": "Cloudflare R2",
+            "note": "Encrypted backups"
+          },
+          {
+            "name": "Infisical",
+            "note": "Secrets"
+          },
+          {
+            "name": "Prometheus and Grafana",
+            "note": "Metrics"
+          }
+        ]
+      }
+    ]
+  },
+  "screens": {
+    "title": "The store on a phone",
+    "body": "The same pages on the screen where a store gets used most: catalog, product, routines, search and tracking.",
+    "items": [
+      {
+        "src": "/images/projects/nariyu-mobile-home.webp",
+        "alt": "Nariyu home page on a phone",
+        "caption": "Home"
+      },
+      {
+        "src": "/images/projects/nariyu-mobile-skincare.webp",
+        "alt": "Nariyu skincare catalog on a phone",
+        "caption": "Catalog"
+      },
+      {
+        "src": "/images/projects/nariyu-mobile-product.webp",
+        "alt": "Nariyu product page on a phone",
+        "caption": "Product"
+      },
+      {
+        "src": "/images/projects/nariyu-mobile-rutinas.webp",
+        "alt": "Nariyu routines on a phone",
+        "caption": "Routines"
+      },
+      {
+        "src": "/images/projects/nariyu-mobile-buscar.webp",
+        "alt": "Search for “serum” on Nariyu on a phone",
+        "caption": "Search"
+      },
+      {
+        "src": "/images/projects/nariyu-mobile-seguimiento.webp",
+        "alt": "Nariyu order tracking on a phone",
+        "caption": "Tracking"
+      }
+    ]
+  }
+}

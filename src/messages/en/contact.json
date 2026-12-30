@@ -1,76 +1,99 @@
 {
   "title": "Contact | Sebastian Sanchez",
-  "description": "Get in touch with Sebastian Sanchez for software engineering, backend systems, web applications, and product development work.",
+  "description": "Write to Sebastian Sanchez about software projects, technical collaboration or remote opportunities.",
   "ogTitle": "Contact | Sebastian Sanchez",
-  "ogDescription": "Reach out to talk about software engineering, backend systems, web applications, and product development.",
+  "ogDescription": "Write to me about software projects, technical collaboration or remote opportunities.",
   "ogImageAlt": "Sebastian Sanchez — Contact",
-  "eyebrow": "Contact",
-  "heading": "It starts with a conversation.",
-  "intro": "An idea, an opportunity, or a software problem. Tell me what you have in mind, and let’s find the next step.",
-  "emailLabel": "Email",
+  "heading": "Write to me.",
+  "intro": "Pick why you're writing and I'll start the email for you.",
   "email": "hello@sebas3261.com",
-  "availabilityLabel": "Availability",
-  "availability": "Open to freelance projects, technical collaboration, and remote opportunities.",
-  "response": "I usually reply with context, concrete questions, and a clear next step.",
-  "workLabel": "Good reasons to reach out",
-  "work": [
-    "Fast, maintainable web applications",
-    "Java / Spring Boot backends",
-    "Mobile products with React Native",
-    "Architecture, performance, and useful refactors"
-  ],
-  "processLabel": "How I usually start",
-  "process": [
-    {
-      "title": "Context",
-      "body": "What exists, what hurts, and what needs to happen."
-    },
-    {
-      "title": "Judgment",
-      "body": "Define scope, risks, and the most reasonable path."
-    },
-    {
-      "title": "Execution",
-      "body": "Build, validate, adjust, and leave something maintainable."
-    }
-  ],
-  "linksLabel": "Get to know my work",
-  "links": {
-    "github": "GitHub",
-    "linkedin": "LinkedIn"
-  },
-  "cta": "Email me",
   "personal": {
-    "label": "Talk to me directly",
-    "title": "Sebastian Sanchez",
-    "body": "For professional opportunities, technical collaboration, or a conversation about one of my products.",
-    "cta": "Send me an email"
+    "title": "With me",
+    "body": "For job opportunities, technical collaboration or questions about any of my projects.",
+    "cta": "Send an email"
   },
   "company": {
-    "label": "Have a project for your business?",
-    "title": "VAUL Software",
-    "body": "My software development company. For websites, applications, and custom solutions, let’s talk about what your business needs.",
+    "title": "With VAUL Software",
+    "body": "If your business needs a website, a store or a custom app, this is the way.",
     "email": "contact@vaulsoftware.com",
-    "cta": "Talk to VAUL"
+    "cta": "Go to the VAUL site"
   },
   "brief": {
-    "eyebrow": "Getting started",
-    "title": "You don’t need to have it all figured out.",
-    "intro": "A short message with a little context is enough. These details help me understand what you need:",
+    "title": "What helps me to know",
     "items": [
       {
         "title": "What you have in mind",
-        "body": "The idea, problem, or opportunity you want to explore."
+        "body": "The idea, the problem or the opportunity."
       },
       {
-        "title": "Where you are now",
-        "body": "Whether you are starting out, have a product, or want to improve something existing."
+        "title": "Where you are",
+        "body": "Whether you're starting, already have something running or want to improve what exists."
       },
       {
-        "title": "What you want to happen next",
-        "body": "The help you need and, if you have them, a timeline or references."
+        "title": "What you expect",
+        "body": "The kind of help you're looking for and, if you have one, a deadline."
       }
     ]
   },
-  "location": "Based in Colombia · Working remotely"
+  "elsewhere": {
+    "title": "You can also find me on",
+    "projects": "Projects"
+  },
+  "composer": {
+    "legend": "I'm writing about",
+    "greeting": "Hi Sebastian,",
+    "to": "To",
+    "subject": "Subject",
+    "open": "Open in my email",
+    "copy": "Copy address",
+    "copied": "Address copied",
+    "place": "I'm in Bogotá (UTC−5).",
+    "placeLive": "It's {time} in Bogotá.",
+    "reasons": [
+      {
+        "id": "work",
+        "label": "a job opportunity",
+        "subject": "Job opportunity",
+        "company": false,
+        "lines": [
+          "The role and the team:",
+          "Remote, hybrid or on site:",
+          "When it would start:"
+        ]
+      },
+      {
+        "id": "business",
+        "label": "a project for my business",
+        "subject": "A project for my business",
+        "company": true,
+        "note": "I take on business projects through VAUL Software, so this email goes to that address.",
+        "lines": [
+          "What my business needs:",
+          "Where we are today:",
+          "When I need it by:"
+        ]
+      },
+      {
+        "id": "collab",
+        "label": "a technical collaboration",
+        "subject": "Technical collaboration",
+        "company": false,
+        "lines": [
+          "The idea:",
+          "What exists today:",
+          "Where I'd like your help:"
+        ]
+      },
+      {
+        "id": "question",
+        "label": "a question",
+        "subject": "A question",
+        "company": false,
+        "lines": [
+          "My question:"
+        ]
+      }
+    ]
+  },
+  "vaulSite": "VAUL Software site"
 }

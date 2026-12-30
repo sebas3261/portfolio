@@ -4,21 +4,39 @@
   "ogTitle": "PlayZone VIP | Sebastian Sanchez",
   "ogDescription": "A production client web application built with Astro, TypeScript, JavaScript, HTML, and CSS.",
   "ogImageAlt": "PlayZone VIP — Case study",
-  "back": "Back to projects",
+  "back": "Projects",
   "eyebrow": "Freelance project",
   "icon": "https://www.playzonevip.com/favicon.ico",
   "name": "PlayZone VIP",
-  "headline": "A production website for turning a brand idea into a usable experience.",
-  "summary": "PlayZone VIP was a freelance project where the challenge was not just building an interface, but turning business requirements into a clear, responsive, production-ready web experience.",
+  "headline": "The website of a sports and entertainment center, published and easy to maintain.",
+  "summary": "PlayZone VIP is a client project. The job was to turn what the business needed to communicate into a clear website that works well on a phone and is ready for production.",
   "meta": [
-    { "label": "Role", "value": "Frontend / Deploy" },
-    { "label": "Status", "value": "Production" },
-    { "label": "Type", "value": "Freelance client" }
+    {
+      "label": "Role",
+      "value": "Frontend / Deploy"
+    },
+    {
+      "label": "Status",
+      "value": "Production"
+    },
+    {
+      "label": "Type",
+      "value": "Freelance client"
+    }
   ],
   "links": [
-    { "label": "View web", "url": "https://www.playzonevip.com/" }
+    {
+      "label": "View web",
+      "url": "https://www.playzonevip.com/"
+    }
   ],
-  "stack": ["Astro", "TypeScript", "JavaScript", "HTML", "CSS"],
+  "stack": [
+    "Astro",
+    "TypeScript",
+    "JavaScript",
+    "HTML",
+    "CSS"
+  ],
   "overviewLabel": "Overview",
   "problem": {
     "title": "The problem",
@@ -32,7 +50,14 @@
   "role": {
     "title": "My role",
     "body": "I handled frontend development, responsive adaptation, project structure, and deployment. It was an end-to-end execution job: understand what the client needed, build it, and leave it running in production.",
-    "items": ["Frontend", "Responsive design", "TypeScript", "UI implementation", "Deploy", "Production adjustments"]
+    "items": [
+      "Frontend",
+      "Responsive design",
+      "TypeScript",
+      "UI implementation",
+      "Deploy",
+      "Production adjustments"
+    ]
   },
   "sections": [
     {
@@ -73,7 +98,12 @@
       ]
     }
   ],
-  "highlights": ["Client project", "Responsive design", "Production", "Maintainable frontend"],
+  "highlights": [
+    "Client project",
+    "Responsive design",
+    "Production",
+    "Maintainable frontend"
+  ],
   "next": {
     "title": "Next",
     "body": "Polish the case study with real screenshots, visual decisions, and a more detailed read of the deployment process."
