@@ -517,10 +517,21 @@
    Without motion they are tall cards; with it they pin to the screen (rules further down). */
 .scene {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
   border-radius: 28px 28px 0 0;
-  background: var(--tile-bg);
   color: var(--tile-ink);
+}
+
+/* The colour sits on a layer inside the sheet, not on the sheet itself. Safari tints its toolbar
+   with the background of whatever is pinned against the screen edge, and then keeps that tint
+   after the sheet is gone; a pinned element with no background of its own leaves the bar alone. */
+.scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--tile-bg);
 }
 
 .scene-inner {
@@ -3258,8 +3269,12 @@ html.dark[data-world="contact"] {
 
 /* The document itself carries the page colour, so the browser's own bars and the area
    behind the page (Safari's toolbar, overscroll) match it in both themes. */
-html {
+html,
+body {
   background-color: var(--page);
+}
+
+html {
   color-scheme: light;
 }
 
