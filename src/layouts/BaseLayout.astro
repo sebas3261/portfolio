@@ -6,7 +6,7 @@ import footerEs from "../messages/es/footer.json";
 import Footer from "../components/Footer.astro";
 import PostHog from "../components/PostHog.astro";
 
-const { lang, messages, noindex = false, showFooter = true, reveal = true } = Astro.props;
+const { lang, messages, noindex = false, showFooter = true, reveal = true, world = undefined } = Astro.props;
 const navMessages = lang === "es" ? navbarEs : navbarEn;
 const footerMessages = lang === "es" ? footerEs : footerEn;
 
@@ -55,7 +55,7 @@ const personSchema = {
 };
 ---
 
-<html lang={lang}>
+<html lang={lang} data-world={world}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />

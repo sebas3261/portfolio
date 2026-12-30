@@ -61,7 +61,10 @@ const phoneAlt = es ? `${project.name} en un teléfono` : `${project.name} on a 
         {capture ? (
           <Fragment>
             <div class="scene-frame" style={`view-transition-name: shot-${project.slug}`}>
-              <img src={capture.src} width="1440" height={capture.height} alt={alt} loading="lazy" decoding="async" data-scene-pan />
+              <picture>
+                <source media="(max-width: 48rem)" srcset={capture.src.replace(".webp", "-720.webp")} />
+                <img src={capture.src} width="1440" height={capture.height} alt={alt} loading="lazy" decoding="async" data-scene-pan />
+              </picture>
             </div>
             {capture.phone ? (
               <img class="scene-phone" style={`--frame:${capture.frame}`} src={capture.phone} width="780" height="1688" alt={phoneAlt} loading="lazy" decoding="async" data-scene-phone />

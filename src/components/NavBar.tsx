@@ -170,8 +170,8 @@ export default function NavBar({ lang, currentPath, localizedPaths, messages }: 
       <header
         style={{
           background: glass ? "var(--nav-glass)" : "transparent",
-          backdropFilter: glass ? "saturate(180%) blur(20px)" : "none",
-          WebkitBackdropFilter: glass ? "saturate(180%) blur(20px)" : "none",
+          backdropFilter: glass ? "var(--nav-blur)" : "none",
+          WebkitBackdropFilter: glass ? "var(--nav-blur)" : "none",
           borderBottomColor: glass ? "var(--hairline)" : "transparent",
           transform: hidden ? "translateY(-100%)" : "translateY(0)",
         }}

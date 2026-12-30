@@ -31,10 +31,10 @@ const availability = (messages.now.items.at(-1) ?? "").replace(/\.$/, "");
         </p>
       </div>
       <div class="about-photos">
-        <div class="about-photo about-photo-main" data-parallax="-36">
+        <div class="about-photo about-photo-main" style="--drift:-36px" data-parallax="-36">
           <img src="/images/sebastian-city.webp" alt={messages.photoAlt} width="880" height="1100" fetchpriority="high" decoding="async" class="portrait-open" />
         </div>
-        <div class="about-photo about-photo-side" data-parallax="-90">
+        <div class="about-photo about-photo-side" style="--drift:-90px" data-parallax="-90">
           <img src="/images/sebastian-bridge.webp" alt={lang === "es" ? "Sebastian Sanchez en el puente de Brooklyn" : "Sebastian Sanchez on the Brooklyn Bridge"} width="560" height="700" decoding="async" class="portrait-open" style="animation-delay:450ms" />
         </div>
       </div>

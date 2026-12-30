@@ -1,6 +1,6 @@
 // Page motion, built on Motion (motion.dev).
 // Everything here is progressive: without this script, or with reduced motion, the page is simply still.
-import { animate, inView, scroll, stagger } from "motion";
+import { animate, inView, scroll } from "motion";
 
 declare global {
   interface Window {
@@ -9,25 +9,39 @@ declare global {
 }
 
 const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-// One spring for everything that enters: no overshoot, settles in under a second.
-const enter = { type: "spring", bounce: 0, duration: 0.9 } as const;
 
 /** Blocks and groups fade up the first time they are seen. Groups stagger their children. */
 function reveals() {
-  inView(
-    "[data-reveal]",
-    (element) => {
-      animate(element, { opacity: [0, 1], y: [24, 0] }, enter);
-    },
-    { margin: "0px 0px -12% 0px" },
-  );
-  inView(
-    "[data-reveal-group]",
-    (element) => {
-      animate(Array.from(element.children), { opacity: [0, 1], y: [20, 0] }, { ...enter, delay: stagger(0.07) });
-    },
-    { margin: "0px 0px -10% 0px" },
-  );
+  // Entrances run as native animations of transform and opacity, so the browser plays them
+  // off the main thread: no script and no style work per frame, however many are on screen.
+  const rise = (element: Element, distance: number, delay = 0) => {
+    // The stylesheet hides anything not yet marked; the animation covers the delay before it starts.
+    element.setAttribute("data-in", "");
+    element.animate(
+      [
+        { opacity: 0, transform: `translateY(${distance}px)` },
+        { opacity: 1, transform: "none" },
+      ],
+      { duration: 760, delay, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "backwards" },
+    );
+  };
+  const watch = (selector: string, margin: string, play: (element: Element) => void) => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          observer.unobserve(entry.target);
+          play(entry.target);
+        }
+      },
+      { rootMargin: margin },
+    );
+    document.querySelectorAll(selector).forEach((element) => observer.observe(element));
+  };
+  watch("[data-reveal]", "0px 0px -12% 0px", (element) => rise(element, 24));
+  watch("[data-reveal-group]", "0px 0px -10% 0px", (group) => {
+    Array.from(group.children).forEach((child, index) => rise(child, 20, Math.min(index, 8) * 70));
+  });
 }
 
 /** The scroll position a tile is measured from. In the pile it is a marker that never sticks. */
@@ -74,6 +88,10 @@ function scenes() {
   const first = tracks[0]?.firstElementChild;
   if (!first || getComputedStyle(first).position !== "sticky") return;
 
+  // Where the browser has scroll-driven animations, the stylesheet moves everything that follows
+  // the scroll continuously, off the main thread. The script keeps only the on/off states.
+  const native = CSS.supports("animation-timeline: view()");
+
   tracks.forEach((track, index) => {
     const next = tracks[index + 1];
     const inner = track.querySelector<HTMLElement>("[data-scene-inner]");
@@ -83,13 +101,13 @@ function scenes() {
     const frame = image?.parentElement;
 
     // Arriving: the picture rises into place as the sheet comes up.
-    if (visual) {
+    if (!native && visual) {
       scroll(animate(visual, { y: ["14%", "0%"], scale: [0.94, 1] }, { ease: "linear" }), {
         target: track,
         offset: ["start end", "start start"],
       });
     }
-    if (phone) {
+    if (!native && phone) {
       scroll(animate(phone, { y: ["45%", "0%"] }, { ease: "linear" }), {
         target: track,
         offset: ["start 0.6", "start -0.15"],
@@ -98,7 +116,7 @@ function scenes() {
 
     // Pinned: scroll through the capture. The last screen of every track but the final one
     // belongs to the next sheet sliding over, so the capture finishes before that.
-    if (image && frame) {
+    if (!native && image && frame) {
       let travel = 0;
       let share = 1;
       const measure = () => {
@@ -118,14 +136,19 @@ function scenes() {
       );
     }
 
-    const share = () => {
+    // The part of the pinned scroll that belongs to this sheet, measured once and on resize.
+    let part = 1;
+    const size = () => {
       const pinned = track.offsetHeight - window.innerHeight;
-      return next ? Math.max(0.1, (pinned - window.innerHeight) / pinned) : 1;
+      part = next ? Math.max(0.1, (pinned - window.innerHeight) / pinned) : 1;
     };
+    size();
+    window.addEventListener("resize", size);
+    const share = () => part;
 
     // A row of panels wider than the screen: the pinned scroll moves it sideways.
     const strip = track.querySelector<HTMLElement>("[data-scene-strip]");
-    if (strip && getComputedStyle(strip).display === "flex") {
+    if (!native && strip && getComputedStyle(strip).display === "flex") {
       const bar = track.querySelector<HTMLElement>("[data-scene-bar]");
       let travel = 0;
       const measure = () => {
@@ -146,9 +169,12 @@ function scenes() {
     // Rows that light up one after another while the sheet is pinned.
     const rows = Array.from(track.querySelectorAll<HTMLElement>("[data-scene-rows] li"));
     if (rows.length) {
+      let shown = -1;
       scroll(
         (progress: number) => {
-          const lit = ((progress / share() - 0.12) / 0.55) * rows.length;
+          const lit = Math.ceil(((progress / share() - 0.12) / 0.55) * rows.length);
+          if (lit === shown) return;
+          shown = lit;
           rows.forEach((row, at) => row.toggleAttribute("data-lit", at < lit));
         },
         { target: track, offset: ["start 0.35", "end end"] },
@@ -172,7 +198,7 @@ function scenes() {
     }
 
     // Leaving: the sheet steps back and dims while the next one covers it.
-    if (next && inner) {
+    if (!native && next && inner) {
       scroll(animate(inner, { scale: [1, 0.95], opacity: [1, 0.35] }, { ease: "linear" }), {
         target: next,
         offset: ["start end", "start start"],
@@ -197,6 +223,9 @@ function portals() {
   const ease = (t: number) => t * t * (3 - 2 * t);
   const clamp = (t: number) => Math.min(1, Math.max(0, t));
   let current = -1;
+  // With scroll-driven animations the stylesheet moves the worlds; this only flips states.
+  const native = CSS.supports("animation-timeline: view()");
+  const seen: boolean[] = [];
 
   const render = (progress: number) => {
     const at = progress * count;
@@ -205,15 +234,22 @@ function portals() {
       const going = ease(clamp((at - index) / travel));
       const open = index === 0 ? door + (1 - door) * going : going;
       const past = index < count - 1 ? ease(clamp((at - index - 1) / travel)) : 0;
-      world.style.setProperty("--open", open.toFixed(4));
-      if (index === 0) world.style.setProperty("--shift", (1 - going).toFixed(4));
-      world.style.setProperty("--past", past.toFixed(4));
-      world.style.setProperty("--settled", clamp((open - 0.85) / 0.15).toFixed(3));
+      if (!native) {
+        world.style.setProperty("--open", open.toFixed(4));
+        if (index === 0) world.style.setProperty("--shift", (1 - going).toFixed(4));
+        world.style.setProperty("--past", past.toFixed(4));
+        world.style.setProperty("--settled", clamp((open - 0.85) / 0.15).toFixed(3));
+      }
       // A world fully covered by the next one no longer needs painting.
-      world.toggleAttribute("data-seen", open > 0.001 && past < 1);
+      const visible = open > 0.001 && past < 1;
+      if (visible !== seen[index]) {
+        seen[index] = visible;
+        world.toggleAttribute("data-seen", visible);
+      }
+      if (index === 0) world.toggleAttribute("data-open", going >= 0.999);
       if (open > 0.6) inside = index;
     });
-    if (intro) intro.style.opacity = (1 - clamp(at / 0.35)).toFixed(3);
+    if (!native && intro) intro.style.opacity = (1 - clamp(at / 0.35)).toFixed(3);
     if (inside !== current) {
       current = inside;
       worlds.forEach((world, index) => {
@@ -252,6 +288,7 @@ function terminals() {
 
 /** A slow drift against the scroll, for the portrait. */
 function parallax() {
+  if (CSS.supports("animation-timeline: view()")) return;
   document.querySelectorAll<HTMLElement>("[data-parallax]").forEach((element) => {
     const distance = Number(element.dataset.parallax) || 40;
     const target = element.closest<HTMLElement>("section") ?? element;

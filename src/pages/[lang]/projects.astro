@@ -40,7 +40,7 @@ const count = messages.items.length;
         {messages.items.map((project, index) => {
           const item = media[project.slug];
           return (
-            <article id={project.slug} class={`portal tile-${project.slug}`} data-enter={index === 0 ? "card" : (enters[project.slug] ?? "card")} data-portal>
+            <article id={project.slug} class={`portal tile-${project.slug}`} data-enter={index === 0 ? "card" : (enters[project.slug] ?? "card")} style={`--i:${index}`} data-portal>
               <div class="portal-inner" data-portal-inner>
                 <h2 class="portal-name wrap"><span style={`view-transition-name: name-${project.slug}`}>{project.name}</span></h2>
                 <div class="portal-view wrap">

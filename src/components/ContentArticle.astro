@@ -75,14 +75,16 @@ const messages = {
     import { animate, scroll } from "motion";
 
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      // Where the browser supports scroll-driven animations, the stylesheet does these two.
+      const native = CSS.supports("animation-timeline: view()");
       const article = document.querySelector<HTMLElement>("[data-article]");
       const bar = document.querySelector<HTMLElement>("[data-read-bar]");
-      if (article && bar) {
+      if (!native && article && bar) {
         scroll(animate(bar, { scaleX: [0, 1] }, { ease: "linear" }), { target: article, offset: ["start start", "end end"] });
       }
 
       const cover = document.querySelector<HTMLElement>("[data-article-cover] img");
-      if (cover) {
+      if (!native && cover) {
         scroll(animate(cover, { y: ["-6%", "6%"], scale: [1.12, 1.12] }, { ease: "linear" }), { target: cover.parentElement!, offset: ["start end", "end start"] });
       }
 
@@ -100,7 +102,8 @@ const messages = {
         const line = window.innerHeight * 0.92;
         waiting = waiting.filter((element) => {
           if (element.getBoundingClientRect().top > line) return true;
-          animate(element, { opacity: [0, 1], y: [18, 0] }, { type: "spring", stiffness: 260, damping: 32 });
+          element.style.opacity = "";
+          element.animate([{ opacity: 0, transform: "translateY(18px)" }, { opacity: 1, transform: "none" }], { duration: 700, easing: "cubic-bezier(0.16, 1, 0.3, 1)" });
           return false;
         });
         if (!waiting.length) window.removeEventListener("scroll", onScroll);

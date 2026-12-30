@@ -104,7 +104,7 @@ const chapters = [...messages.sections.map((section) => ({ ...section, points: "
         <dl data-reveal-group>
           {numbers.items.map((item) => (
             <div>
-              <dd data-count={item.value}>{item.value}</dd>
+              <dd>{item.value}</dd>
               <dt>{item.label}</dt>
             </div>
           ))}
@@ -185,7 +185,7 @@ const chapters = [...messages.sections.map((section) => ({ ...section, points: "
     {gallery.length > 0 && (
       <section class="wrap case-gallery">
         {gallery.map((image, index) => (
-          <figure data-reveal data-case-drift={index % 2 === 0 ? "30" : "-30"}>
+          <figure data-reveal style={`--drift:${index % 2 === 0 ? 30 : -30}px`} data-case-drift={index % 2 === 0 ? "30" : "-30"}>
             <img src={image.src} width={image.width} height={image.height} alt={image.alt} loading="lazy" decoding="async" />
             <figcaption class="t-small">{image.caption}</figcaption>
           </figure>
@@ -235,22 +235,20 @@ const chapters = [...messages.sections.map((section) => ({ ...section, points: "
   </main>
 
   <script>
-    import { animate, inView, scroll } from "motion";
+    import { animate, scroll } from "motion";
 
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // Which chapter is on screen: the marker slides to it in the fixed list.
+    // An observer, not a scroll handler, so scrolling itself costs nothing.
     const index = document.querySelector<HTMLElement>("[data-case-index]");
     const chapters = Array.from(document.querySelectorAll<HTMLElement>("[data-case-chapter]"));
-    if (index && chapters.length) {
+    if (index && chapters.length && "IntersectionObserver" in window) {
       const links = Array.from(index.querySelectorAll<HTMLAnchorElement>("a"));
+      const above = new Set<number>();
       let current = -1;
       const mark = () => {
-        const line = window.innerHeight * 0.4;
-        let active = 0;
-        chapters.forEach((chapter, at) => {
-          if (chapter.getBoundingClientRect().top <= line) active = at;
-        });
+        const active = Math.max(0, ...above);
         if (active === current) return;
         current = active;
         links.forEach((link, at) => link.toggleAttribute("data-current", at === active));
@@ -258,21 +256,37 @@ const chapters = [...messages.sections.map((section) => ({ ...section, points: "
         index.style.setProperty("--y", `${item.offsetTop}px`);
         index.style.setProperty("--h", `${item.offsetHeight}px`);
       };
+      // A chapter counts once its top has passed 40% of the screen.
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            const at = chapters.indexOf(entry.target as HTMLElement);
+            if (entry.isIntersecting || entry.boundingClientRect.top < 0) above.add(at);
+            else above.delete(at);
+          }
+          mark();
+        },
+        { rootMargin: "0px 0px -60% 0px" },
+      );
+      chapters.forEach((chapter) => observer.observe(chapter));
       mark();
-      window.addEventListener("scroll", mark, { passive: true });
       window.addEventListener("resize", () => { current = -1; mark(); });
     }
+
+    // Scroll-linked motion is written in the stylesheet where the browser supports it,
+    // so it runs off the main thread. These are the fallback for browsers that do not.
+    const native = CSS.supports("animation-timeline: view()");
 
     if (!calm) {
       // The capture starts a little small and grows as the hero leaves.
       const visual = document.querySelector<HTMLElement>("[data-case-visual]");
       const hero = visual?.closest<HTMLElement>(".case-hero");
-      if (visual && hero) {
+      if (!native && visual && hero) {
         scroll(animate(visual, { scale: [0.9, 1.04], y: [0, -24] }, { ease: "linear" }), { target: hero, offset: ["start start", "end start"] });
       }
 
       // The two gallery pictures drift in opposite directions.
-      document.querySelectorAll<HTMLElement>("[data-case-drift]").forEach((figure) => {
+      if (!native) document.querySelectorAll<HTMLElement>("[data-case-drift]").forEach((figure) => {
         const distance = Number(figure.dataset.caseDrift);
         const picture = figure.querySelector("img");
         if (picture) scroll(animate(picture, { y: [distance, -distance] }, { ease: "linear" }), { target: figure, offset: ["start end", "end start"] });
@@ -280,8 +294,10 @@ const chapters = [...messages.sections.map((section) => ({ ...section, points: "
 
       // The row of phones slides sideways as it crosses the screen.
       const rail = document.querySelector<HTMLElement>("[data-case-rail]");
-      if (rail) {
-        const spare = () => Math.max(0, rail.scrollWidth - document.documentElement.clientWidth);
+      if (!native && rail) {
+        let width = Math.max(0, rail.scrollWidth - document.documentElement.clientWidth);
+        window.addEventListener("resize", () => { width = Math.max(0, rail.scrollWidth - document.documentElement.clientWidth); });
+        const spare = () => width;
         scroll(
           (progress: number) => {
             rail.style.transform = `translate3d(${(-progress * spare()).toFixed(1)}px, 0, 0)`;
@@ -290,18 +306,9 @@ const chapters = [...messages.sections.map((section) => ({ ...section, points: "
         );
       }
 
-      // Numbers count up once, when they come into view.
-      document.querySelectorAll<HTMLElement>("[data-count]").forEach((node) => {
-        const end = Number(node.dataset.count);
-        node.textContent = "0";
-        inView(node, () => {
-          animate(0, end, { duration: 1.2, ease: [0.16, 1, 0.3, 1], onUpdate: (value) => { node.textContent = String(Math.round(value)); } });
-        }, { margin: "0px 0px -10% 0px" });
-      });
-
       // The next project's capture rises as the end of the page arrives.
       const next = document.querySelector<HTMLElement>("[data-case-next]");
-      if (next) {
+      if (!native && next) {
         scroll(animate(next, { y: ["34%", "0%"], scale: [0.92, 1] }, { ease: "linear" }), { target: next.parentElement!, offset: ["start end", "end end"] });
       }
     }
