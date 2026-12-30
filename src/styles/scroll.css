@@ -1,0 +1,379 @@
+/* This file is delivered exactly as written (inlined by BaseLayout), not through the build's
+   CSS minifier: the minifier folds `animation-timeline` into the `animation` shorthand, which
+   browsers reject, and that silently switched every scroll animation off in production. */
+/* ───────── Scroll-driven motion, done by the browser ─────────
+   Everything that follows the scroll continuously lives here as native scroll-driven animations:
+   they run off the main thread and stay locked to the scroll, which is what keeps a phone smooth.
+   Only transform, scale and opacity are animated. Browsers without the feature use the script instead. */
+@media (pointer: coarse) {
+  /* A blurred bar is redrawn on every frame of a scroll; on touch devices it is a solid tint. */
+  :root {
+    --nav-blur: none;
+    --nav-glass: color-mix(in srgb, var(--page) 94%, transparent);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* About: the two photographs drift during the first screen of scroll. */
+    .js-motion [data-parallax] {
+      animation: drift-away linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 100lvh;
+    }
+
+    /* Article: reading progress and a slow cover. */
+    .js-motion .read-bar span {
+      animation: grow-x linear both;
+      animation-timeline: scroll(root block);
+    }
+
+    .js-motion [data-article-cover] img {
+      animation: cover-drift linear both;
+      animation-timeline: view(block);
+      animation-range: cover;
+    }
+
+    /* Case study. */
+    .js-motion .case-visual {
+      animation: case-visual 1100ms var(--ease-out) 150ms both, case-zoom linear both;
+      animation-timeline: auto, scroll(root block);
+      animation-range: normal, 0px 100lvh;
+    }
+
+    .js-motion [data-case-drift] img {
+      animation: drift-through linear both;
+      animation-timeline: view(block);
+      animation-range: cover;
+    }
+
+    .js-motion .case-next {
+      view-timeline: --next block;
+    }
+
+    .js-motion [data-case-next] {
+      animation: next-rise linear both;
+      animation-timeline: --next;
+      animation-range: entry 0% entry 100%;
+    }
+
+    .js-motion [data-case-rail] {
+      animation: rail-slide linear both;
+      animation-timeline: view(block);
+      animation-range: cover;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (min-height: 34rem) {
+    /* Pinned sheets (home and About). The track is the timeline; the sheet inside it is what moves. */
+    .js-motion .scene-track {
+      view-timeline: --sheet block;
+    }
+
+    /* Arriving: the picture rises while the sheet comes up. */
+    .js-motion [data-scene-visual] {
+      animation: sheet-rise linear both;
+      animation-timeline: --sheet;
+      animation-range: entry 0% entry 100%;
+    }
+
+    .js-motion [data-scene-phone] {
+      animation: sheet-phone linear both;
+      animation-timeline: --sheet;
+      animation-range: entry 40% contain 8%;
+    }
+
+    /* Pinned: the capture scrolls inside its frame, and is done before the next sheet covers it. */
+    .js-motion .scene-frame {
+      container-type: size;
+    }
+
+    .js-motion [data-scene-pan] {
+      animation: sheet-pan linear both;
+      animation-timeline: --sheet;
+      animation-range: contain 0% contain calc(100% - 100lvh);
+    }
+
+    .js-motion [data-scene-strip],
+    .js-motion [data-scene-bar] {
+      animation: strip-slide linear both;
+      animation-timeline: --sheet;
+      animation-range: contain 0% contain calc(100% - 100lvh);
+    }
+
+    .js-motion [data-scene-bar] {
+      animation-name: grow-x;
+    }
+
+    .js-motion .scene-track:last-child :is([data-scene-pan], [data-scene-strip], [data-scene-bar]) {
+      animation-range: contain 0% contain 100%;
+    }
+
+    /* Leaving: the sheet steps back and dims during the last screen, while the next one covers it. */
+    .js-motion .scene-track:not(:last-child) [data-scene-inner] {
+      animation: sheet-leave linear both;
+      animation-timeline: --sheet;
+      animation-range: contain calc(100% - 100lvh) contain 100%;
+    }
+
+    /* Projects page. One timeline for the whole trip; each world takes its own stretch of it. */
+    html.js-motion .portals {
+      view-timeline: --trip block;
+    }
+
+    html.js-motion .portal-intro {
+      animation: fade-out linear both;
+      animation-timeline: --trip;
+      animation-range: contain 0% contain calc(35% / var(--count));
+    }
+
+    html.js-motion .portal {
+      --from: calc(var(--i) * 100% / var(--count));
+      --to: calc((var(--i) + 0.62) * 100% / var(--count));
+      --next-from: calc((var(--i) + 1) * 100% / var(--count));
+      --next-to: calc((var(--i) + 1.62) * 100% / var(--count));
+      border-radius: 0;
+      box-shadow: none;
+      transform: none;
+      clip-path: none;
+      animation: portal-rise ease-in-out both;
+      animation-timeline: --trip;
+      animation-range: contain var(--from) contain var(--to);
+    }
+
+    /* The first world is the card on the opening screen. Its corners stay until it fills the screen. */
+    html.js-motion .portal[data-enter="card"] {
+      border-radius: 52px;
+      box-shadow: 0 120px 280px -100px rgba(0, 0, 0, 0.55);
+      animation-name: portal-card;
+    }
+
+    html.js-motion .portal[data-enter="card"][data-open] {
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    html.js-motion .portal[data-enter="iris"] {
+      animation-name: portal-iris;
+    }
+
+    html.js-motion .portal[data-enter="sweep"] {
+      animation-name: portal-sweep;
+    }
+
+    html.js-motion .portal[data-enter="line"] {
+      animation-name: portal-line;
+    }
+
+    /* Inside: the world eases back as it opens, then keeps coming toward you as the next one opens. */
+    html.js-motion .portal .portal-inner,
+    html.js-motion .portal:not([data-enter="card"]) .portal-inner {
+      transform: none;
+      animation: portal-settle ease-in-out both, portal-past ease-in-out both;
+      animation-timeline: --trip, --trip;
+      animation-range: contain var(--from) contain var(--to), contain var(--next-from) contain var(--next-to);
+    }
+
+    html.js-motion .portal[data-enter="card"] .portal-inner {
+      animation-name: none, portal-past;
+    }
+
+    html.js-motion .portal:last-of-type .portal-inner {
+      animation-name: portal-settle, none;
+    }
+
+    html.js-motion .portal-foot {
+      opacity: 1;
+      animation: fade-in linear both;
+      animation-timeline: --trip;
+      animation-range: contain calc((var(--i) + 0.5) * 100% / var(--count)) contain var(--to);
+    }
+  }
+
+  /* On touch screens the worlds arrive with movement alone: cutting a full-screen shape on every
+     frame is the one thing here a phone cannot keep up with. */
+  @media (prefers-reduced-motion: no-preference) and (min-height: 34rem) and (pointer: coarse) {
+    html.js-motion .portal[data-enter="iris"] {
+      clip-path: none;
+      animation-name: portal-rise;
+    }
+
+    html.js-motion .portal[data-enter="sweep"] {
+      clip-path: none;
+      animation-name: portal-side;
+    }
+
+    html.js-motion .portal[data-enter="line"] {
+      clip-path: none;
+      animation-name: portal-near;
+    }
+  }
+}
+
+@keyframes drift-away {
+  to {
+    transform: translateY(var(--drift, 40px));
+  }
+}
+
+@keyframes drift-through {
+  from {
+    transform: translateY(var(--drift, 30px));
+  }
+
+  to {
+    transform: translateY(calc(var(--drift, 30px) * -1));
+  }
+}
+
+@keyframes cover-drift {
+  from {
+    transform: translateY(-6%) scale(1.12);
+  }
+
+  to {
+    transform: translateY(6%) scale(1.12);
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes case-zoom {
+  from {
+    transform: scale(0.9);
+  }
+
+  to {
+    transform: translateY(-24px) scale(1.04);
+  }
+}
+
+@keyframes next-rise {
+  from {
+    transform: translateY(34%) scale(0.92);
+  }
+}
+
+@keyframes rail-slide {
+  to {
+    transform: translateX(min(0px, calc(100vw - 100%)));
+  }
+}
+
+@keyframes sheet-rise {
+  from {
+    transform: translateY(14%) scale(0.94);
+  }
+}
+
+@keyframes sheet-phone {
+  from {
+    transform: translateY(45%);
+  }
+}
+
+@keyframes sheet-pan {
+  to {
+    transform: translateY(min(0px, calc(100cqh - 100%)));
+  }
+}
+
+@keyframes strip-slide {
+  to {
+    transform: translateX(min(0px, calc(100vw - 100%)));
+  }
+}
+
+@keyframes sheet-leave {
+  to {
+    opacity: 0.35;
+    transform: scale(0.95);
+  }
+}
+
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes portal-card {
+  from {
+    transform: translate(var(--door-x), var(--door-y)) scale(0.5);
+  }
+}
+
+@keyframes portal-iris {
+  from {
+    clip-path: circle(0% at 50% 50%);
+  }
+
+  to {
+    clip-path: circle(74% at 50% 50%);
+  }
+}
+
+@keyframes portal-sweep {
+  from {
+    clip-path: polygon(100% 0, 100% 0, 100% 100%, 135% 100%);
+  }
+
+  to {
+    clip-path: polygon(-35% 0, 100% 0, 100% 100%, 0% 100%);
+  }
+}
+
+@keyframes portal-line {
+  from {
+    clip-path: inset(50% 0);
+  }
+
+  to {
+    clip-path: inset(0 0);
+  }
+}
+
+@keyframes portal-rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes portal-side {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes portal-near {
+  from {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes portal-settle {
+  from {
+    scale: 1.18;
+  }
+}
+
+@keyframes portal-past {
+  to {
+    transform: scale(1.12);
+  }
+}

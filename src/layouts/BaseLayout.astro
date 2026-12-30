@@ -1,5 +1,6 @@
 ---
 import navbarEn from "../messages/en/navbar.json";
+import scrollCss from "../styles/scroll.css?raw";
 import navbarEs from "../messages/es/navbar.json";
 import footerEn from "../messages/en/footer.json";
 import footerEs from "../messages/es/footer.json";
@@ -148,6 +149,7 @@ const personSchema = {
     </>}
   </head>
   <body>
+    <style is:inline set:html={scrollCss}></style>
     <slot />
     {showFooter && <Footer lang={lang} navLinks={navMessages.links} messages={footerMessages} />}
     {!reveal && <script>
